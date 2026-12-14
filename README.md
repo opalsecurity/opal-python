@@ -141,12 +141,27 @@ All URIs are relative to *https://api.opal.dev/v1*
 Class | Method | HTTP request | Description
 ------------ | ------------- | ------------- | -------------
 *AccessRulesApi* | [**create_access_rule**](docs/AccessRulesApi.md#create_access_rule) | **POST** /access-rules | 
-*AccessRulesApi* | [**get_access_rule**](docs/AccessRulesApi.md#get_access_rule) | **GET** /access-rules/{access_rule_id} | 
+*AccessRulesApi* | [**get_access_rule**](docs/AccessRulesApi.md#get_access_rule) | **GET** /access-rules/{access_rule_id} | Get access rule by ID
 *AccessRulesApi* | [**get_access_rules**](docs/AccessRulesApi.md#get_access_rules) | **GET** /access-rules | 
 *AccessRulesApi* | [**update_access_rule**](docs/AccessRulesApi.md#update_access_rule) | **PUT** /access-rules/{access_rule_id} | 
+*AgentActivityApi* | [**anthropic_inference_hook**](docs/AgentActivityApi.md#anthropic_inference_hook) | **POST** /inference-hooks/anthropic | Anthropic inference hook verdict
+*AgentActivityApi* | [**cursor_inference_hook**](docs/AgentActivityApi.md#cursor_inference_hook) | **POST** /inference-hooks/cursor/{connection_id} | Grok Bot inference hook verdict
+*AgentActivityApi* | [**get_agent_activity_client_settings**](docs/AgentActivityApi.md#get_agent_activity_client_settings) | **GET** /agent-activity/client-settings | Get agent activity client settings
+*AgentActivityApi* | [**get_agent_kill_switch**](docs/AgentActivityApi.md#get_agent_kill_switch) | **GET** /agent-kill-switch | Get the agent kill switch
+*AgentActivityApi* | [**report_agent_activity**](docs/AgentActivityApi.md#report_agent_activity) | **POST** /agent-activity | Report agent activity
+*AgentActivityApi* | [**report_ai_tool_sightings**](docs/AgentActivityApi.md#report_ai_tool_sightings) | **POST** /agent-activity/ai-sightings | Report AI tools seen in a browser
+*AgentActivityApi* | [**report_mcp_config**](docs/AgentActivityApi.md#report_mcp_config) | **POST** /agent-activity/mcp-config | Report MCP server configuration
+*AgentActivityApi* | [**set_agent_kill_switch**](docs/AgentActivityApi.md#set_agent_kill_switch) | **PUT** /agent-kill-switch | Set the agent kill switch
+*AppsApi* | [**create_app**](docs/AppsApi.md#create_app) | **POST** /apps | Create app
+*AppsApi* | [**delete_app**](docs/AppsApi.md#delete_app) | **DELETE** /apps/{app_id} | Delete app
 *AppsApi* | [**get_app**](docs/AppsApi.md#get_app) | **GET** /apps/{app_id} | Get app by ID
+*AppsApi* | [**get_app_requestable_to_user**](docs/AppsApi.md#get_app_requestable_to_user) | **GET** /apps/{app_id}/requestable/users/{user_id} | 
+*AppsApi* | [**get_app_visibility**](docs/AppsApi.md#get_app_visibility) | **GET** /apps/{app_id}/visibility | Get app visibility
+*AppsApi* | [**get_app_visible_to_user**](docs/AppsApi.md#get_app_visible_to_user) | **GET** /apps/{app_id}/visible/users/{user_id} | 
 *AppsApi* | [**get_apps**](docs/AppsApi.md#get_apps) | **GET** /apps | Get apps
 *AppsApi* | [**get_sync_errors**](docs/AppsApi.md#get_sync_errors) | **GET** /sync_errors | 
+*AppsApi* | [**set_app_visibility**](docs/AppsApi.md#set_app_visibility) | **PUT** /apps/{app_id}/visibility | Set app visibility
+*AppsApi* | [**update_app**](docs/AppsApi.md#update_app) | **PUT** /apps/{app_id} | Update app
 *BundlesApi* | [**add_bundle_group**](docs/BundlesApi.md#add_bundle_group) | **POST** /bundles/{bundle_id}/groups | 
 *BundlesApi* | [**add_bundle_resource**](docs/BundlesApi.md#add_bundle_resource) | **POST** /bundles/{bundle_id}/resources | 
 *BundlesApi* | [**create_bundle**](docs/BundlesApi.md#create_bundle) | **POST** /bundles | 
@@ -160,20 +175,39 @@ Class | Method | HTTP request | Description
 *BundlesApi* | [**remove_bundle_resource**](docs/BundlesApi.md#remove_bundle_resource) | **DELETE** /bundles/{bundle_id}/resources/{resource_id} | 
 *BundlesApi* | [**set_bundle_visibility**](docs/BundlesApi.md#set_bundle_visibility) | **PUT** /bundles/{bundle_id}/visibility | 
 *BundlesApi* | [**update_bundle**](docs/BundlesApi.md#update_bundle) | **PUT** /bundles/{bundle_id} | 
+*CampaignsApi* | [**create_campaign**](docs/CampaignsApi.md#create_campaign) | **POST** /campaigns | 
+*CampaignsApi* | [**end_campaign**](docs/CampaignsApi.md#end_campaign) | **POST** /campaigns/{campaign_id}/end | End campaign
+*CampaignsApi* | [**get_campaign**](docs/CampaignsApi.md#get_campaign) | **GET** /campaigns/{campaign_id} | Get campaign by ID
+*CampaignsApi* | [**get_campaign_items**](docs/CampaignsApi.md#get_campaign_items) | **GET** /campaigns/{campaign_id}/items | List campaign items
+*CampaignsApi* | [**get_campaign_viewer_items**](docs/CampaignsApi.md#get_campaign_viewer_items) | **GET** /campaigns/{campaign_id}/viewer-items | List viewer campaign items
+*CampaignsApi* | [**get_campaigns**](docs/CampaignsApi.md#get_campaigns) | **GET** /campaigns | 
+*CampaignsApi* | [**review_campaign_items**](docs/CampaignsApi.md#review_campaign_items) | **POST** /campaigns/{campaign_id}/reviews | Submit campaign item review decisions
+*CampaignsApi* | [**start_campaign**](docs/CampaignsApi.md#start_campaign) | **POST** /campaigns/{campaign_id}/start | Start campaign
+*CampaignsApi* | [**stop_campaign**](docs/CampaignsApi.md#stop_campaign) | **POST** /campaigns/{campaign_id}/stop | Stop campaign
+*CampaignsApi* | [**update_campaign**](docs/CampaignsApi.md#update_campaign) | **PUT** /campaigns/{campaign_id} | Update campaign
+*CampaignsApi* | [**update_campaign_item_reviewers**](docs/CampaignsApi.md#update_campaign_item_reviewers) | **POST** /campaigns/{campaign_id}/item-reviewers | Update campaign item reviewers
 *ConfigurationTemplatesApi* | [**create_configuration_template**](docs/ConfigurationTemplatesApi.md#create_configuration_template) | **POST** /configuration-templates | 
 *ConfigurationTemplatesApi* | [**delete_configuration_template**](docs/ConfigurationTemplatesApi.md#delete_configuration_template) | **DELETE** /configuration-templates/{configuration_template_id} | 
+*ConfigurationTemplatesApi* | [**delete_configuration_template_custom_attribute_by_key**](docs/ConfigurationTemplatesApi.md#delete_configuration_template_custom_attribute_by_key) | **DELETE** /configuration-templates/{configuration_template_id}/custom-attributes/{attribute_key} | 
+*ConfigurationTemplatesApi* | [**get_configuration_template_custom_attributes**](docs/ConfigurationTemplatesApi.md#get_configuration_template_custom_attributes) | **GET** /configuration-templates/{configuration_template_id}/custom-attributes | 
 *ConfigurationTemplatesApi* | [**get_configuration_templates**](docs/ConfigurationTemplatesApi.md#get_configuration_templates) | **GET** /configuration-templates | 
+*ConfigurationTemplatesApi* | [**patch_configuration_template_custom_attributes**](docs/ConfigurationTemplatesApi.md#patch_configuration_template_custom_attributes) | **PATCH** /configuration-templates/{configuration_template_id}/custom-attributes | 
+*ConfigurationTemplatesApi* | [**set_configuration_template_custom_attributes**](docs/ConfigurationTemplatesApi.md#set_configuration_template_custom_attributes) | **PUT** /configuration-templates/{configuration_template_id}/custom-attributes | 
 *ConfigurationTemplatesApi* | [**update_configuration_template**](docs/ConfigurationTemplatesApi.md#update_configuration_template) | **PUT** /configuration-templates | 
 *DelegationsApi* | [**create_delegation**](docs/DelegationsApi.md#create_delegation) | **POST** /delegations | 
 *DelegationsApi* | [**delete_delegation**](docs/DelegationsApi.md#delete_delegation) | **DELETE** /delegations/{delegation_id} | 
 *DelegationsApi* | [**get_delegation**](docs/DelegationsApi.md#get_delegation) | **GET** /delegations/{delegation_id} | Get delegation by ID
 *DelegationsApi* | [**get_delegations**](docs/DelegationsApi.md#get_delegations) | **GET** /delegations | Get delegations
+*DelegationsApi* | [**update_delegation**](docs/DelegationsApi.md#update_delegation) | **PATCH** /delegations/{delegation_id} | 
 *EventStreamsApi* | [**create_event_stream**](docs/EventStreamsApi.md#create_event_stream) | **POST** /event-streams | Create event stream
 *EventStreamsApi* | [**delete_event_stream**](docs/EventStreamsApi.md#delete_event_stream) | **DELETE** /event-streams/{event_stream_id} | Delete event stream
 *EventStreamsApi* | [**get_event_streams**](docs/EventStreamsApi.md#get_event_streams) | **GET** /event-streams | Get event streams
 *EventStreamsApi* | [**update_event_stream**](docs/EventStreamsApi.md#update_event_stream) | **PUT** /event-streams/{event_stream_id} | Update event stream
 *EventsApi* | [**events**](docs/EventsApi.md#events) | **GET** /events | 
 *EventsApi* | [**get_event**](docs/EventsApi.md#get_event) | **GET** /events/{event_id} | Get event by ID
+*FavoritesApi* | [**create_favorite**](docs/FavoritesApi.md#create_favorite) | **POST** /favorites | Add favorite
+*FavoritesApi* | [**delete_favorite**](docs/FavoritesApi.md#delete_favorite) | **DELETE** /favorites/{entity_id} | Remove favorite
+*FavoritesApi* | [**get_favorites**](docs/FavoritesApi.md#get_favorites) | **GET** /favorites | Get favorites
 *GroupBindingsApi* | [**create_group_binding**](docs/GroupBindingsApi.md#create_group_binding) | **POST** /group-bindings | 
 *GroupBindingsApi* | [**delete_group_binding**](docs/GroupBindingsApi.md#delete_group_binding) | **DELETE** /group-bindings/{group_binding_id} | 
 *GroupBindingsApi* | [**get_group_binding**](docs/GroupBindingsApi.md#get_group_binding) | **GET** /group-bindings/{group_binding_id} | Get group binding by ID
@@ -182,29 +216,43 @@ Class | Method | HTTP request | Description
 *GroupsApi* | [**add_group_containing_group**](docs/GroupsApi.md#add_group_containing_group) | **POST** /groups/{group_id}/containing-groups | 
 *GroupsApi* | [**add_group_resource**](docs/GroupsApi.md#add_group_resource) | **POST** /groups/{group_id}/resources/{resource_id} | 
 *GroupsApi* | [**add_group_user**](docs/GroupsApi.md#add_group_user) | **POST** /groups/{group_id}/users/{user_id} | 
+*GroupsApi* | [**check_groups_requestable**](docs/GroupsApi.md#check_groups_requestable) | **POST** /groups/requestable/check | Check requestability of many groups
 *GroupsApi* | [**create_group**](docs/GroupsApi.md#create_group) | **POST** /groups | 
 *GroupsApi* | [**delete_group**](docs/GroupsApi.md#delete_group) | **DELETE** /groups/{group_id} | 
+*GroupsApi* | [**delete_group_custom_attribute_by_key**](docs/GroupsApi.md#delete_group_custom_attribute_by_key) | **DELETE** /groups/{group_id}/custom-attributes/{attribute_key} | 
+*GroupsApi* | [**delete_group_resource**](docs/GroupsApi.md#delete_group_resource) | **DELETE** /groups/{group_id}/resources/{resource_id} | 
 *GroupsApi* | [**delete_group_user**](docs/GroupsApi.md#delete_group_user) | **DELETE** /groups/{group_id}/users/{user_id} | 
 *GroupsApi* | [**get_group**](docs/GroupsApi.md#get_group) | **GET** /groups/{group_id} | Get group by ID
+*GroupsApi* | [**get_group_access_levels**](docs/GroupsApi.md#get_group_access_levels) | **GET** /groups/{group_id}/access_levels | Get group access levels
+*GroupsApi* | [**get_group_break_glass_users**](docs/GroupsApi.md#get_group_break_glass_users) | **GET** /groups/{group_id}/break-glass-users | 
+*GroupsApi* | [**get_group_configuration_template**](docs/GroupsApi.md#get_group_configuration_template) | **GET** /groups/{group_id}/configuration-template | Get the ID of the configuration template linked to a group
 *GroupsApi* | [**get_group_containing_group**](docs/GroupsApi.md#get_group_containing_group) | **GET** /groups/{group_id}/containing-groups/{containing_group_id} | Get nested group by ID
 *GroupsApi* | [**get_group_containing_groups**](docs/GroupsApi.md#get_group_containing_groups) | **GET** /groups/{group_id}/containing-groups | Get nested groups
+*GroupsApi* | [**get_group_custom_attributes**](docs/GroupsApi.md#get_group_custom_attributes) | **GET** /groups/{group_id}/custom-attributes | 
+*GroupsApi* | [**get_group_groups**](docs/GroupsApi.md#get_group_groups) | **GET** /groups/{group_id}/groups | Get member groups
 *GroupsApi* | [**get_group_message_channels**](docs/GroupsApi.md#get_group_message_channels) | **GET** /groups/{group_id}/message-channels | 
 *GroupsApi* | [**get_group_on_call_schedules**](docs/GroupsApi.md#get_group_on_call_schedules) | **GET** /groups/{group_id}/on-call-schedules | 
+*GroupsApi* | [**get_group_requestable_to_user**](docs/GroupsApi.md#get_group_requestable_to_user) | **GET** /groups/{group_id}/requestable/users/{user_id} | 
 *GroupsApi* | [**get_group_resources**](docs/GroupsApi.md#get_group_resources) | **GET** /groups/{group_id}/resources | 
 *GroupsApi* | [**get_group_reviewer_stages**](docs/GroupsApi.md#get_group_reviewer_stages) | **GET** /groups/{group_id}/reviewer-stages | 
 *GroupsApi* | [**get_group_reviewers**](docs/GroupsApi.md#get_group_reviewers) | **GET** /groups/{group_id}/reviewers | 
 *GroupsApi* | [**get_group_tags**](docs/GroupsApi.md#get_group_tags) | **GET** /groups/{group_id}/tags | 
 *GroupsApi* | [**get_group_users**](docs/GroupsApi.md#get_group_users) | **GET** /groups/{group_id}/users | 
 *GroupsApi* | [**get_group_visibility**](docs/GroupsApi.md#get_group_visibility) | **GET** /groups/{group_id}/visibility | 
+*GroupsApi* | [**get_group_visible_to_user**](docs/GroupsApi.md#get_group_visible_to_user) | **GET** /groups/{group_id}/visible/users/{user_id} | 
 *GroupsApi* | [**get_groups**](docs/GroupsApi.md#get_groups) | **GET** /groups | Get groups
 *GroupsApi* | [**get_user_groups**](docs/GroupsApi.md#get_user_groups) | **GET** /groups/users/{user_id} | 
+*GroupsApi* | [**patch_group_custom_attributes**](docs/GroupsApi.md#patch_group_custom_attributes) | **PATCH** /groups/{group_id}/custom-attributes | 
 *GroupsApi* | [**remove_group_containing_group**](docs/GroupsApi.md#remove_group_containing_group) | **DELETE** /groups/{group_id}/containing-groups/{containing_group_id} | 
+*GroupsApi* | [**set_group_break_glass_users**](docs/GroupsApi.md#set_group_break_glass_users) | **PUT** /groups/{group_id}/break-glass-users | 
+*GroupsApi* | [**set_group_custom_attributes**](docs/GroupsApi.md#set_group_custom_attributes) | **PUT** /groups/{group_id}/custom-attributes | 
 *GroupsApi* | [**set_group_message_channels**](docs/GroupsApi.md#set_group_message_channels) | **PUT** /groups/{group_id}/message-channels | 
 *GroupsApi* | [**set_group_on_call_schedules**](docs/GroupsApi.md#set_group_on_call_schedules) | **PUT** /groups/{group_id}/on-call-schedules | 
 *GroupsApi* | [**set_group_resources**](docs/GroupsApi.md#set_group_resources) | **PUT** /groups/{group_id}/resources | 
 *GroupsApi* | [**set_group_reviewer_stages**](docs/GroupsApi.md#set_group_reviewer_stages) | **PUT** /groups/{group_id}/reviewer-stages | 
 *GroupsApi* | [**set_group_reviewers**](docs/GroupsApi.md#set_group_reviewers) | **PUT** /groups/{group_id}/reviewers | 
 *GroupsApi* | [**set_group_visibility**](docs/GroupsApi.md#set_group_visibility) | **PUT** /groups/{group_id}/visibility | 
+*GroupsApi* | [**update_group_configuration_template**](docs/GroupsApi.md#update_group_configuration_template) | **PUT** /groups/{group_id}/configuration-template | Set the ID of the configuration template linked to a group
 *GroupsApi* | [**update_group_user**](docs/GroupsApi.md#update_group_user) | **PUT** /groups/{group_id}/users/{user_id} | 
 *GroupsApi* | [**update_groups**](docs/GroupsApi.md#update_groups) | **PUT** /groups | 
 *IdpGroupMappingsApi* | [**create_idp_group_mapping**](docs/IdpGroupMappingsApi.md#create_idp_group_mapping) | **POST** /idp-group-mappings/{app_resource_id}/groups/{group_id} | 
@@ -212,6 +260,25 @@ Class | Method | HTTP request | Description
 *IdpGroupMappingsApi* | [**get_idp_group_mapping**](docs/IdpGroupMappingsApi.md#get_idp_group_mapping) | **GET** /idp-group-mappings/{app_resource_id}/groups/{group_id} | 
 *IdpGroupMappingsApi* | [**get_idp_group_mappings**](docs/IdpGroupMappingsApi.md#get_idp_group_mappings) | **GET** /idp-group-mappings/{app_resource_id} | 
 *IdpGroupMappingsApi* | [**update_idp_group_mappings**](docs/IdpGroupMappingsApi.md#update_idp_group_mappings) | **PUT** /idp-group-mappings/{app_resource_id} | 
+*IdpUserAttributeMappingsApi* | [**create_idp_user_attribute_mapping**](docs/IdpUserAttributeMappingsApi.md#create_idp_user_attribute_mapping) | **POST** /apps/{app_id}/user-attribute-mappings | Create IDP user attribute mapping
+*IdpUserAttributeMappingsApi* | [**delete_idp_user_attribute_mapping**](docs/IdpUserAttributeMappingsApi.md#delete_idp_user_attribute_mapping) | **DELETE** /apps/{app_id}/user-attribute-mappings/{mapping_id} | Delete IDP user attribute mapping
+*IdpUserAttributeMappingsApi* | [**get_idp_user_attribute_mapping**](docs/IdpUserAttributeMappingsApi.md#get_idp_user_attribute_mapping) | **GET** /apps/{app_id}/user-attribute-mappings/{mapping_id} | Get IDP user attribute mapping
+*IdpUserAttributeMappingsApi* | [**get_idp_user_attribute_mappings**](docs/IdpUserAttributeMappingsApi.md#get_idp_user_attribute_mappings) | **GET** /apps/{app_id}/user-attribute-mappings | List IDP user attribute mappings
+*IpAclApi* | [**create_ip_zone**](docs/IpAclApi.md#create_ip_zone) | **POST** /ip-zones | Create IP zone
+*IpAclApi* | [**delete_ip_zone**](docs/IpAclApi.md#delete_ip_zone) | **DELETE** /ip-zones/{ip_zone_id} | Delete IP zone
+*IpAclApi* | [**get_ip_zone**](docs/IpAclApi.md#get_ip_zone) | **GET** /ip-zones/{ip_zone_id} | Get IP zone
+*IpAclApi* | [**get_ip_zones**](docs/IpAclApi.md#get_ip_zones) | **GET** /ip-zones | Get IP zones
+*IpAclApi* | [**get_ipacl_settings**](docs/IpAclApi.md#get_ipacl_settings) | **GET** /ip-acl-settings | Get API IP allowlist settings
+*IpAclApi* | [**update_ip_zone**](docs/IpAclApi.md#update_ip_zone) | **PUT** /ip-zones/{ip_zone_id} | Update IP zone
+*IpAclApi* | [**update_ipacl_settings**](docs/IpAclApi.md#update_ipacl_settings) | **PUT** /ip-acl-settings | Update API IP allowlist settings
+*LlmIntegrationsApi* | [**create_llm_integration**](docs/LlmIntegrationsApi.md#create_llm_integration) | **POST** /llm-integrations | Create an LLM integration
+*LlmIntegrationsApi* | [**delete_llm_integration**](docs/LlmIntegrationsApi.md#delete_llm_integration) | **DELETE** /llm-integrations/{llm_integration_id} | Delete an LLM integration
+*LlmIntegrationsApi* | [**get_llm_integration**](docs/LlmIntegrationsApi.md#get_llm_integration) | **GET** /llm-integrations/{llm_integration_id} | Get an LLM integration
+*LlmIntegrationsApi* | [**get_llm_integrations**](docs/LlmIntegrationsApi.md#get_llm_integrations) | **GET** /llm-integrations | List LLM integrations
+*LlmIntegrationsApi* | [**update_llm_integration**](docs/LlmIntegrationsApi.md#update_llm_integration) | **PATCH** /llm-integrations/{llm_integration_id} | Update an LLM integration
+*LlmSettingsApi* | [**delete_llm_settings**](docs/LlmSettingsApi.md#delete_llm_settings) | **DELETE** /llm-settings | Reset LLM settings
+*LlmSettingsApi* | [**get_llm_settings**](docs/LlmSettingsApi.md#get_llm_settings) | **GET** /llm-settings | Get LLM settings
+*LlmSettingsApi* | [**update_llm_settings**](docs/LlmSettingsApi.md#update_llm_settings) | **PUT** /llm-settings | Update LLM settings
 *MessageChannelsApi* | [**create_message_channel**](docs/MessageChannelsApi.md#create_message_channel) | **POST** /message-channels | 
 *MessageChannelsApi* | [**get_message_channel**](docs/MessageChannelsApi.md#get_message_channel) | **GET** /message-channels/{message_channel_id} | Get message channel by ID
 *MessageChannelsApi* | [**get_message_channels**](docs/MessageChannelsApi.md#get_message_channels) | **GET** /message-channels | Get message channels
@@ -220,6 +287,12 @@ Class | Method | HTTP request | Description
 *OnCallSchedulesApi* | [**get_on_call_schedule**](docs/OnCallSchedulesApi.md#get_on_call_schedule) | **GET** /on-call-schedules/{on_call_schedule_id} | Get on call schedule by ID
 *OnCallSchedulesApi* | [**get_on_call_schedules**](docs/OnCallSchedulesApi.md#get_on_call_schedules) | **GET** /on-call-schedules | Get on call schedules
 *OpalQueriesApi* | [**run_opal_query**](docs/OpalQueriesApi.md#run_opal_query) | **POST** /queries/run | Run an ad-hoc OpalQuery
+*OpalScriptsApi* | [**create_opal_script**](docs/OpalScriptsApi.md#create_opal_script) | **POST** /opal-scripts | Create OpalScript
+*OpalScriptsApi* | [**delete_opal_script**](docs/OpalScriptsApi.md#delete_opal_script) | **DELETE** /opal-scripts/{opal_script_id} | Delete OpalScript
+*OpalScriptsApi* | [**get_opal_script**](docs/OpalScriptsApi.md#get_opal_script) | **GET** /opal-scripts/{opal_script_id} | Get OpalScript by ID
+*OpalScriptsApi* | [**get_opal_script_from_name**](docs/OpalScriptsApi.md#get_opal_script_from_name) | **GET** /opal-scripts/name/{opal_script_name} | Get OpalScript by name
+*OpalScriptsApi* | [**get_opal_scripts**](docs/OpalScriptsApi.md#get_opal_scripts) | **GET** /opal-scripts | List OpalScripts
+*OpalScriptsApi* | [**update_opal_script**](docs/OpalScriptsApi.md#update_opal_script) | **PUT** /opal-scripts/{opal_script_id} | Update OpalScript
 *OwnersApi* | [**create_owner**](docs/OwnersApi.md#create_owner) | **POST** /owners | 
 *OwnersApi* | [**delete_owner**](docs/OwnersApi.md#delete_owner) | **DELETE** /owners/{owner_id} | 
 *OwnersApi* | [**get_owner**](docs/OwnersApi.md#get_owner) | **GET** /owners/{owner_id} | Get owner by ID
@@ -228,24 +301,50 @@ Class | Method | HTTP request | Description
 *OwnersApi* | [**get_owners**](docs/OwnersApi.md#get_owners) | **GET** /owners | Get owners
 *OwnersApi* | [**set_owner_users**](docs/OwnersApi.md#set_owner_users) | **PUT** /owners/{owner_id}/users | 
 *OwnersApi* | [**update_owners**](docs/OwnersApi.md#update_owners) | **PUT** /owners | 
+*PaladinApi* | [**create_paladin**](docs/PaladinApi.md#create_paladin) | **POST** /paladin | Create Paladin
+*PaladinApi* | [**create_paladin_context_source**](docs/PaladinApi.md#create_paladin_context_source) | **POST** /paladin/{paladin_id}/context-sources | Add a Paladin context source
+*PaladinApi* | [**delete_paladin**](docs/PaladinApi.md#delete_paladin) | **DELETE** /paladin/{paladin_id} | Delete Paladin
+*PaladinApi* | [**delete_paladin_context_source**](docs/PaladinApi.md#delete_paladin_context_source) | **DELETE** /paladin/{paladin_id}/context-sources/{context_source_id} | Remove a Paladin context source
+*PaladinApi* | [**get_paladin**](docs/PaladinApi.md#get_paladin) | **GET** /paladin/{paladin_id} | Get Paladin by ID
+*PaladinApi* | [**get_paladin_from_name**](docs/PaladinApi.md#get_paladin_from_name) | **GET** /paladin/name/{paladin_name} | Get Paladins by name
+*PaladinApi* | [**list_paladin_context_sources**](docs/PaladinApi.md#list_paladin_context_sources) | **GET** /paladin/{paladin_id}/context-sources | List Paladin context sources
+*PaladinApi* | [**update_paladin**](docs/PaladinApi.md#update_paladin) | **PUT** /paladin/{paladin_id} | Update Paladin
+*RequestTemplatesApi* | [**create_request_template**](docs/RequestTemplatesApi.md#create_request_template) | **POST** /request-templates | 
+*RequestTemplatesApi* | [**delete_request_template**](docs/RequestTemplatesApi.md#delete_request_template) | **DELETE** /request-templates/{request_template_id} | 
+*RequestTemplatesApi* | [**get_request_template**](docs/RequestTemplatesApi.md#get_request_template) | **GET** /request-templates/{request_template_id} | 
+*RequestTemplatesApi* | [**get_request_templates**](docs/RequestTemplatesApi.md#get_request_templates) | **GET** /request-templates | 
+*RequestTemplatesApi* | [**update_request_template**](docs/RequestTemplatesApi.md#update_request_template) | **PUT** /request-templates | 
 *RequestsApi* | [**approve_request**](docs/RequestsApi.md#approve_request) | **POST** /requests/{id}/approve | 
+*RequestsApi* | [**cancel_request**](docs/RequestsApi.md#cancel_request) | **POST** /requests/{id}/cancel | Cancel request
 *RequestsApi* | [**create_request**](docs/RequestsApi.md#create_request) | **POST** /requests | 
 *RequestsApi* | [**create_request_comment**](docs/RequestsApi.md#create_request_comment) | **POST** /requests/{id}/comments | 
 *RequestsApi* | [**deny_request**](docs/RequestsApi.md#deny_request) | **POST** /requests/{id}/deny | 
+*RequestsApi* | [**escalate_request**](docs/RequestsApi.md#escalate_request) | **POST** /requests/{id}/escalate | Escalate request to skip-manager
 *RequestsApi* | [**get_request**](docs/RequestsApi.md#get_request) | **GET** /requests/{id} | Get request by ID
 *RequestsApi* | [**get_request_comments**](docs/RequestsApi.md#get_request_comments) | **GET** /requests/{id}/comments | 
 *RequestsApi* | [**get_requests**](docs/RequestsApi.md#get_requests) | **GET** /requests | Get requests
 *RequestsApi* | [**get_requests_relay**](docs/RequestsApi.md#get_requests_relay) | **GET** /requests/relay | Get requests via Relay
+*RequestsApi* | [**remind_request**](docs/RequestsApi.md#remind_request) | **POST** /requests/{id}/remind | Send request reminder
+*RequestsApi* | [**remind_request_reviewer**](docs/RequestsApi.md#remind_request_reviewer) | **POST** /requests/{id}/reviewers/{reviewer_id}/remind | Send reminder to a reviewer
 *ResourcesApi* | [**add_resource_nhi**](docs/ResourcesApi.md#add_resource_nhi) | **POST** /resources/{resource_id}/non-human-identities/{non_human_identity_id} | 
 *ResourcesApi* | [**add_resource_user**](docs/ResourcesApi.md#add_resource_user) | **POST** /resources/{resource_id}/users/{user_id} | 
+*ResourcesApi* | [**check_resources_requestable**](docs/ResourcesApi.md#check_resources_requestable) | **POST** /resources/requestable/check | Check requestability of many resources
 *ResourcesApi* | [**create_resource**](docs/ResourcesApi.md#create_resource) | **POST** /resources | 
+*ResourcesApi* | [**create_resource_custom_access_level**](docs/ResourcesApi.md#create_resource_custom_access_level) | **POST** /resources/{resource_id}/custom-access-levels | 
 *ResourcesApi* | [**delete_resource**](docs/ResourcesApi.md#delete_resource) | **DELETE** /resources/{resource_id} | 
+*ResourcesApi* | [**delete_resource_custom_access_level**](docs/ResourcesApi.md#delete_resource_custom_access_level) | **DELETE** /resources/{resource_id}/custom-access-levels/{access_level_remote_id} | 
+*ResourcesApi* | [**delete_resource_custom_attribute_by_key**](docs/ResourcesApi.md#delete_resource_custom_attribute_by_key) | **DELETE** /resources/{resource_id}/custom-attributes/{attribute_key} | 
 *ResourcesApi* | [**delete_resource_nhi**](docs/ResourcesApi.md#delete_resource_nhi) | **DELETE** /resources/{resource_id}/non-human-identities/{non_human_identity_id} | 
 *ResourcesApi* | [**delete_resource_user**](docs/ResourcesApi.md#delete_resource_user) | **DELETE** /resources/{resource_id}/users/{user_id} | 
 *ResourcesApi* | [**get_resource**](docs/ResourcesApi.md#get_resource) | **GET** /resources/{resource_id} | Get resource by ID
+*ResourcesApi* | [**get_resource_access_levels**](docs/ResourcesApi.md#get_resource_access_levels) | **GET** /resources/{resource_id}/access_levels | Get resource access levels
+*ResourcesApi* | [**get_resource_configuration_template**](docs/ResourcesApi.md#get_resource_configuration_template) | **GET** /resources/{resource_id}/configuration-template | Get the ID of the configuration template linked to a resource
+*ResourcesApi* | [**get_resource_custom_access_levels**](docs/ResourcesApi.md#get_resource_custom_access_levels) | **GET** /resources/{resource_id}/custom-access-levels | 
+*ResourcesApi* | [**get_resource_custom_attributes**](docs/ResourcesApi.md#get_resource_custom_attributes) | **GET** /resources/{resource_id}/custom-attributes | 
 *ResourcesApi* | [**get_resource_groups**](docs/ResourcesApi.md#get_resource_groups) | **GET** /resources/{resource_id}/groups | 
 *ResourcesApi* | [**get_resource_message_channels**](docs/ResourcesApi.md#get_resource_message_channels) | **GET** /resources/{resource_id}/message-channels | 
 *ResourcesApi* | [**get_resource_nhis**](docs/ResourcesApi.md#get_resource_nhis) | **GET** /resources/{resource_id}/non-human-identities | 
+*ResourcesApi* | [**get_resource_requestable_to_user**](docs/ResourcesApi.md#get_resource_requestable_to_user) | **GET** /resources/{resource_id}/requestable/users/{user_id} | 
 *ResourcesApi* | [**get_resource_reviewer_stages**](docs/ResourcesApi.md#get_resource_reviewer_stages) | **GET** /resources/{resource_id}/reviewer-stages | 
 *ResourcesApi* | [**get_resource_reviewers**](docs/ResourcesApi.md#get_resource_reviewers) | **GET** /resources/{resource_id}/reviewers | 
 *ResourcesApi* | [**get_resource_scoped_role_permissions**](docs/ResourcesApi.md#get_resource_scoped_role_permissions) | **GET** /resources/{resource_id}/scoped-role-permissions | 
@@ -253,16 +352,28 @@ Class | Method | HTTP request | Description
 *ResourcesApi* | [**get_resource_user**](docs/ResourcesApi.md#get_resource_user) | **GET** /resources/{resource_id}/users/{user_id} | Get resource user
 *ResourcesApi* | [**get_resource_users**](docs/ResourcesApi.md#get_resource_users) | **GET** /resources/{resource_id}/users | Get resource users
 *ResourcesApi* | [**get_resource_visibility**](docs/ResourcesApi.md#get_resource_visibility) | **GET** /resources/{resource_id}/visibility | 
+*ResourcesApi* | [**get_resource_visible_to_user**](docs/ResourcesApi.md#get_resource_visible_to_user) | **GET** /resources/{resource_id}/visible/users/{user_id} | 
 *ResourcesApi* | [**get_resources**](docs/ResourcesApi.md#get_resources) | **GET** /resources | Get resources
 *ResourcesApi* | [**get_user_resources**](docs/ResourcesApi.md#get_user_resources) | **GET** /resources/users/{user_id} | 
+*ResourcesApi* | [**patch_resource_custom_attributes**](docs/ResourcesApi.md#patch_resource_custom_attributes) | **PATCH** /resources/{resource_id}/custom-attributes | 
 *ResourcesApi* | [**resource_user_access_status_retrieve**](docs/ResourcesApi.md#resource_user_access_status_retrieve) | **GET** /resource-user-access-status/{resource_id}/{user_id} | 
+*ResourcesApi* | [**set_resource_custom_attributes**](docs/ResourcesApi.md#set_resource_custom_attributes) | **PUT** /resources/{resource_id}/custom-attributes | 
 *ResourcesApi* | [**set_resource_message_channels**](docs/ResourcesApi.md#set_resource_message_channels) | **PUT** /resources/{resource_id}/message-channels | 
 *ResourcesApi* | [**set_resource_reviewer_stages**](docs/ResourcesApi.md#set_resource_reviewer_stages) | **PUT** /resources/{resource_id}/reviewer-stages | 
 *ResourcesApi* | [**set_resource_reviewers**](docs/ResourcesApi.md#set_resource_reviewers) | **PUT** /resources/{resource_id}/reviewers | 
 *ResourcesApi* | [**set_resource_scoped_role_permissions**](docs/ResourcesApi.md#set_resource_scoped_role_permissions) | **PUT** /resources/{resource_id}/scoped-role-permissions | 
 *ResourcesApi* | [**set_resource_visibility**](docs/ResourcesApi.md#set_resource_visibility) | **PUT** /resources/{resource_id}/visibility | 
+*ResourcesApi* | [**update_resource_configuration_template**](docs/ResourcesApi.md#update_resource_configuration_template) | **PUT** /resources/{resource_id}/configuration-template | Set the ID of the configuration template linked to a resource
+*ResourcesApi* | [**update_resource_custom_access_level**](docs/ResourcesApi.md#update_resource_custom_access_level) | **PATCH** /resources/{resource_id}/custom-access-levels/{access_level_remote_id} | 
 *ResourcesApi* | [**update_resource_user**](docs/ResourcesApi.md#update_resource_user) | **PUT** /resources/{resource_id}/users/{user_id} | 
 *ResourcesApi* | [**update_resources**](docs/ResourcesApi.md#update_resources) | **PUT** /resources | 
+*RoleAssignmentsApi* | [**add_role_assignments**](docs/RoleAssignmentsApi.md#add_role_assignments) | **POST** /role-assignments | Add role assignments
+*RoleAssignmentsApi* | [**list_role_assignments**](docs/RoleAssignmentsApi.md#list_role_assignments) | **GET** /role-assignments | List role assignments
+*RoleAssignmentsApi* | [**remove_role_assignments**](docs/RoleAssignmentsApi.md#remove_role_assignments) | **DELETE** /role-assignments | Remove role assignments
+*ScheduledGrantsApi* | [**cancel_scheduled_grant**](docs/ScheduledGrantsApi.md#cancel_scheduled_grant) | **POST** /scheduled-grants/{id}/cancel | Cancel scheduled grant
+*ScheduledGrantsApi* | [**get_scheduled_grants**](docs/ScheduledGrantsApi.md#get_scheduled_grants) | **GET** /scheduled-grants | List scheduled grants
+*ScheduledGrantsApi* | [**update_scheduled_grant**](docs/ScheduledGrantsApi.md#update_scheduled_grant) | **PUT** /scheduled-grants/{id} | Update scheduled grant
+*ServiceUsersApi* | [**create_service_user**](docs/ServiceUsersApi.md#create_service_user) | **POST** /service-users | Create service user
 *SessionsApi* | [**sessions**](docs/SessionsApi.md#sessions) | **GET** /sessions | 
 *TagsApi* | [**add_group_tag**](docs/TagsApi.md#add_group_tag) | **POST** /tags/{tag_id}/groups/{group_id} | 
 *TagsApi* | [**add_resource_tag**](docs/TagsApi.md#add_resource_tag) | **POST** /tags/{tag_id}/resources/{resource_id} | 
@@ -275,14 +386,23 @@ Class | Method | HTTP request | Description
 *TagsApi* | [**remove_group_tag**](docs/TagsApi.md#remove_group_tag) | **DELETE** /tags/{tag_id}/groups/{group_id} | 
 *TagsApi* | [**remove_resource_tag**](docs/TagsApi.md#remove_resource_tag) | **DELETE** /tags/{tag_id}/resources/{resource_id} | 
 *TagsApi* | [**remove_user_tag**](docs/TagsApi.md#remove_user_tag) | **DELETE** /tags/{tag_id}/users/{user_id} | 
+*TokensApi* | [**create_token**](docs/TokensApi.md#create_token) | **POST** /tokens | Create token
 *TokensApi* | [**delete_token**](docs/TokensApi.md#delete_token) | **DELETE** /tokens/{token_id} | Delete token
 *TokensApi* | [**get_tokens**](docs/TokensApi.md#get_tokens) | **GET** /tokens | Get tokens
 *UarsApi* | [**create_uar**](docs/UarsApi.md#create_uar) | **POST** /uar | 
 *UarsApi* | [**get_uar**](docs/UarsApi.md#get_uar) | **GET** /uar/{uar_id} | 
 *UarsApi* | [**get_uars**](docs/UarsApi.md#get_uars) | **GET** /uars | 
+*UsersApi* | [**delete_user**](docs/UsersApi.md#delete_user) | **DELETE** /users/{user_id} | 
 *UsersApi* | [**get_remote_users**](docs/UsersApi.md#get_remote_users) | **GET** /users/remote_users | 
+*UsersApi* | [**get_user_access**](docs/UsersApi.md#get_user_access) | **GET** /users/{user_id}/access | Get a user&#39;s access
+*UsersApi* | [**get_user_by_id**](docs/UsersApi.md#get_user_by_id) | **GET** /users/{user_id} | Get user by ID
 *UsersApi* | [**get_user_tags**](docs/UsersApi.md#get_user_tags) | **GET** /users/{user_id}/tags | 
+*UsersApi* | [**get_user_whoami**](docs/UsersApi.md#get_user_whoami) | **GET** /users/whoami | 
 *UsersApi* | [**get_users**](docs/UsersApi.md#get_users) | **GET** /users | 
+*UsersApi* | [**invite_user**](docs/UsersApi.md#invite_user) | **POST** /users | 
+*UsersApi* | [**reset_user_mfa**](docs/UsersApi.md#reset_user_mfa) | **POST** /users/{user_id}/mfa/reset | Reset a user&#39;s Opal MFA
+*UsersApi* | [**revoke_all_user_access**](docs/UsersApi.md#revoke_all_user_access) | **POST** /users/{user_id}/revoke-all | Revoke all of a user&#39;s access
+*UsersApi* | [**update_user**](docs/UsersApi.md#update_user) | **PATCH** /users/{user_id} | 
 *UsersApi* | [**user**](docs/UsersApi.md#user) | **GET** /user | 
 
 
@@ -299,33 +419,92 @@ Class | Method | HTTP request | Description
  - [AddGroupUserRequest](docs/AddGroupUserRequest.md)
  - [AddResourceNhiRequest](docs/AddResourceNhiRequest.md)
  - [AddResourceUserRequest](docs/AddResourceUserRequest.md)
+ - [AddRoleAssignmentInput](docs/AddRoleAssignmentInput.md)
+ - [AddRoleAssignmentsEntry](docs/AddRoleAssignmentsEntry.md)
+ - [AddRoleAssignmentsRequest](docs/AddRoleAssignmentsRequest.md)
+ - [AddRoleAssignmentsResponse](docs/AddRoleAssignmentsResponse.md)
+ - [AgentActivityClientSetting](docs/AgentActivityClientSetting.md)
+ - [AgentActivityClientSettings](docs/AgentActivityClientSettings.md)
+ - [AgentActivityContentReport](docs/AgentActivityContentReport.md)
+ - [AgentActivityEvent](docs/AgentActivityEvent.md)
+ - [AgentActivityImages](docs/AgentActivityImages.md)
+ - [AgentActivityIngestRequest](docs/AgentActivityIngestRequest.md)
+ - [AgentActivityIngestResult](docs/AgentActivityIngestResult.md)
+ - [AgentActivityMcpServer](docs/AgentActivityMcpServer.md)
+ - [AgentActivityOpalMcpServer](docs/AgentActivityOpalMcpServer.md)
+ - [AgentActivityOpalReported](docs/AgentActivityOpalReported.md)
+ - [AgentActivityOpalReportedGit](docs/AgentActivityOpalReportedGit.md)
+ - [AgentActivityPromptCheck](docs/AgentActivityPromptCheck.md)
+ - [AgentKillSwitch](docs/AgentKillSwitch.md)
+ - [AiToolAgentPattern](docs/AiToolAgentPattern.md)
+ - [AiToolDevHost](docs/AiToolDevHost.md)
+ - [AiToolHosts](docs/AiToolHosts.md)
+ - [AiToolSighting](docs/AiToolSighting.md)
+ - [AiToolSightingAgent](docs/AiToolSightingAgent.md)
+ - [AiToolSightingsDevCapture](docs/AiToolSightingsDevCapture.md)
+ - [AiToolSightingsReport](docs/AiToolSightingsReport.md)
+ - [AiToolSightingsResult](docs/AiToolSightingsResult.md)
+ - [AnthropicInferenceHookVerdict](docs/AnthropicInferenceHookVerdict.md)
  - [ApiAccessLevelEnum](docs/ApiAccessLevelEnum.md)
  - [App](docs/App.md)
  - [AppTypeEnum](docs/AppTypeEnum.md)
  - [AppValidation](docs/AppValidation.md)
  - [AppValidationSeverityEnum](docs/AppValidationSeverityEnum.md)
  - [AppValidationStatusEnum](docs/AppValidationStatusEnum.md)
+ - [AppVisibilityInfo](docs/AppVisibilityInfo.md)
  - [ApproveRequest200Response](docs/ApproveRequest200Response.md)
  - [ApproveRequestRequest](docs/ApproveRequestRequest.md)
  - [AppsList](docs/AppsList.md)
  - [AwsPermissionSetMetadata](docs/AwsPermissionSetMetadata.md)
  - [AwsPermissionSetMetadataAwsPermissionSet](docs/AwsPermissionSetMetadataAwsPermissionSet.md)
+ - [BatchRequestabilityCheckRequest](docs/BatchRequestabilityCheckRequest.md)
+ - [BatchRequestabilityCheckResponse](docs/BatchRequestabilityCheckResponse.md)
+ - [BatchRequestabilityCheckResult](docs/BatchRequestabilityCheckResult.md)
  - [Bundle](docs/Bundle.md)
  - [BundleGroup](docs/BundleGroup.md)
  - [BundleResource](docs/BundleResource.md)
+ - [Campaign](docs/Campaign.md)
+ - [CampaignConfiguration](docs/CampaignConfiguration.md)
+ - [CampaignGroupAssetVisibilityPolicyEnum](docs/CampaignGroupAssetVisibilityPolicyEnum.md)
+ - [CampaignItem](docs/CampaignItem.md)
+ - [CampaignItemAdminOverride](docs/CampaignItemAdminOverride.md)
+ - [CampaignItemPrincipalUserKindEnum](docs/CampaignItemPrincipalUserKindEnum.md)
+ - [CampaignItemReview](docs/CampaignItemReview.md)
+ - [CampaignItemReviewDecisionEnum](docs/CampaignItemReviewDecisionEnum.md)
+ - [CampaignItemReviewResult](docs/CampaignItemReviewResult.md)
+ - [CampaignItemReviewerAssignment](docs/CampaignItemReviewerAssignment.md)
+ - [CampaignItemReviewerAssignmentSourceEnum](docs/CampaignItemReviewerAssignmentSourceEnum.md)
+ - [CampaignItemReviewerSourceRemoval](docs/CampaignItemReviewerSourceRemoval.md)
+ - [CampaignItemStatusEnum](docs/CampaignItemStatusEnum.md)
+ - [CampaignItemTargetTypeEnum](docs/CampaignItemTargetTypeEnum.md)
+ - [CampaignItemUnassignedPresetMessage](docs/CampaignItemUnassignedPresetMessage.md)
+ - [CampaignRevokeOnEnum](docs/CampaignRevokeOnEnum.md)
+ - [CampaignStatusEnum](docs/CampaignStatusEnum.md)
+ - [CancelRequestRequest](docs/CancelRequestRequest.md)
  - [Condition](docs/Condition.md)
  - [ConfigurationTemplate](docs/ConfigurationTemplate.md)
+ - [CreateAppInfo](docs/CreateAppInfo.md)
  - [CreateBundleInfo](docs/CreateBundleInfo.md)
+ - [CreateCampaignConfigurationInfo](docs/CreateCampaignConfigurationInfo.md)
+ - [CreateCampaignInfo](docs/CreateCampaignInfo.md)
  - [CreateConfigurationTemplateInfo](docs/CreateConfigurationTemplateInfo.md)
+ - [CreateCustomConnectorInfo](docs/CreateCustomConnectorInfo.md)
  - [CreateDelegationRequest](docs/CreateDelegationRequest.md)
  - [CreateEventStreamInfo](docs/CreateEventStreamInfo.md)
+ - [CreateFavoriteInfo](docs/CreateFavoriteInfo.md)
  - [CreateGroupBindingInfo](docs/CreateGroupBindingInfo.md)
  - [CreateGroupBindingInfoGroupsInner](docs/CreateGroupBindingInfoGroupsInner.md)
  - [CreateGroupInfo](docs/CreateGroupInfo.md)
  - [CreateIdpGroupMappingRequest](docs/CreateIdpGroupMappingRequest.md)
+ - [CreateIdpUserAttributeMappingInfo](docs/CreateIdpUserAttributeMappingInfo.md)
+ - [CreateIpZoneInfo](docs/CreateIpZoneInfo.md)
+ - [CreateLlmIntegrationInfo](docs/CreateLlmIntegrationInfo.md)
  - [CreateMessageChannelInfo](docs/CreateMessageChannelInfo.md)
  - [CreateOnCallScheduleInfo](docs/CreateOnCallScheduleInfo.md)
+ - [CreateOpalScriptInfo](docs/CreateOpalScriptInfo.md)
  - [CreateOwnerInfo](docs/CreateOwnerInfo.md)
+ - [CreatePaladinContextSourceInfo](docs/CreatePaladinContextSourceInfo.md)
+ - [CreatePaladinInfo](docs/CreatePaladinInfo.md)
  - [CreateRequest200Response](docs/CreateRequest200Response.md)
  - [CreateRequestCommentRequest](docs/CreateRequestCommentRequest.md)
  - [CreateRequestConfigurationInfoList](docs/CreateRequestConfigurationInfoList.md)
@@ -334,36 +513,76 @@ Class | Method | HTTP request | Description
  - [CreateRequestInfoGroupsInner](docs/CreateRequestInfoGroupsInner.md)
  - [CreateRequestInfoResourcesInner](docs/CreateRequestInfoResourcesInner.md)
  - [CreateRequestInfoSupportTicket](docs/CreateRequestInfoSupportTicket.md)
+ - [CreateRequestTemplateInfo](docs/CreateRequestTemplateInfo.md)
+ - [CreateResourceCustomAccessLevelInfo](docs/CreateResourceCustomAccessLevelInfo.md)
  - [CreateResourceInfo](docs/CreateResourceInfo.md)
+ - [CreateServiceUserRequest](docs/CreateServiceUserRequest.md)
  - [CreateTagInfo](docs/CreateTagInfo.md)
+ - [CreateTokenInfo](docs/CreateTokenInfo.md)
+ - [CreateTokenResponse](docs/CreateTokenResponse.md)
  - [CreateUARInfo](docs/CreateUARInfo.md)
+ - [CustomAttribute](docs/CustomAttribute.md)
+ - [CustomAttributeValueTypeEnum](docs/CustomAttributeValueTypeEnum.md)
+ - [CustomAttributesList](docs/CustomAttributesList.md)
+ - [CustomConnectorAppConfig](docs/CustomConnectorAppConfig.md)
+ - [CustomConnectorIdpProtocolEnum](docs/CustomConnectorIdpProtocolEnum.md)
  - [Delegation](docs/Delegation.md)
+ - [DeleteGroupUserRequest](docs/DeleteGroupUserRequest.md)
+ - [DeleteResourceUserRequest](docs/DeleteResourceUserRequest.md)
  - [DenyRequestRequest](docs/DenyRequestRequest.md)
+ - [EffectiveAccess](docs/EffectiveAccess.md)
+ - [EffectiveAccessHop](docs/EffectiveAccessHop.md)
+ - [EffectiveAccessHopKindEnum](docs/EffectiveAccessHopKindEnum.md)
+ - [EffectiveAccessPath](docs/EffectiveAccessPath.md)
+ - [EntityAdminFilter](docs/EntityAdminFilter.md)
+ - [EntityDescriptionFilter](docs/EntityDescriptionFilter.md)
  - [EntityItemTypeEnum](docs/EntityItemTypeEnum.md)
  - [EntityNameFilter](docs/EntityNameFilter.md)
  - [EntityTagFilter](docs/EntityTagFilter.md)
+ - [EntityTagKeyFilter](docs/EntityTagKeyFilter.md)
  - [EntityTypeEnum](docs/EntityTypeEnum.md)
+ - [EscalateRequest200Response](docs/EscalateRequest200Response.md)
  - [Event](docs/Event.md)
  - [EventStream](docs/EventStream.md)
  - [EventStreamConnection](docs/EventStreamConnection.md)
  - [EventStreamConnectionTypeEnum](docs/EventStreamConnectionTypeEnum.md)
  - [EventStreamList](docs/EventStreamList.md)
+ - [Favorite](docs/Favorite.md)
+ - [FavoriteEntityTypeEnum](docs/FavoriteEntityTypeEnum.md)
+ - [FavoritesList](docs/FavoritesList.md)
  - [GetResourceUser200Response](docs/GetResourceUser200Response.md)
  - [Group](docs/Group.md)
  - [GroupAccessLevel](docs/GroupAccessLevel.md)
+ - [GroupAccessLevelList](docs/GroupAccessLevelList.md)
  - [GroupBinding](docs/GroupBinding.md)
  - [GroupBindingGroup](docs/GroupBindingGroup.md)
+ - [GroupConfigurationTemplate](docs/GroupConfigurationTemplate.md)
  - [GroupContainingGroup](docs/GroupContainingGroup.md)
  - [GroupContainingGroupList](docs/GroupContainingGroupList.md)
+ - [GroupMemberGroup](docs/GroupMemberGroup.md)
+ - [GroupMemberGroupList](docs/GroupMemberGroupList.md)
  - [GroupRemoteInfo](docs/GroupRemoteInfo.md)
  - [GroupRemoteInfoActiveDirectoryGroup](docs/GroupRemoteInfoActiveDirectoryGroup.md)
+ - [GroupRemoteInfoActivecampaignGroup](docs/GroupRemoteInfoActivecampaignGroup.md)
+ - [GroupRemoteInfoAhaTeam](docs/GroupRemoteInfoAhaTeam.md)
+ - [GroupRemoteInfoAnthropicRbacGroup](docs/GroupRemoteInfoAnthropicRbacGroup.md)
+ - [GroupRemoteInfoAsanaTeam](docs/GroupRemoteInfoAsanaTeam.md)
  - [GroupRemoteInfoAwsSsoGroup](docs/GroupRemoteInfoAwsSsoGroup.md)
+ - [GroupRemoteInfoAxiomGroup](docs/GroupRemoteInfoAxiomGroup.md)
  - [GroupRemoteInfoAzureAdMicrosoft365Group](docs/GroupRemoteInfoAzureAdMicrosoft365Group.md)
  - [GroupRemoteInfoAzureAdSecurityGroup](docs/GroupRemoteInfoAzureAdSecurityGroup.md)
+ - [GroupRemoteInfoBitwardenGroup](docs/GroupRemoteInfoBitwardenGroup.md)
+ - [GroupRemoteInfoBoxGroup](docs/GroupRemoteInfoBoxGroup.md)
+ - [GroupRemoteInfoCalendlyGroup](docs/GroupRemoteInfoCalendlyGroup.md)
  - [GroupRemoteInfoClickhouseRole](docs/GroupRemoteInfoClickhouseRole.md)
+ - [GroupRemoteInfoConfluenceGroup](docs/GroupRemoteInfoConfluenceGroup.md)
  - [GroupRemoteInfoConnectorGroup](docs/GroupRemoteInfoConnectorGroup.md)
+ - [GroupRemoteInfoCursorGroup](docs/GroupRemoteInfoCursorGroup.md)
  - [GroupRemoteInfoDatabricksAccountGroup](docs/GroupRemoteInfoDatabricksAccountGroup.md)
+ - [GroupRemoteInfoDatadogOnCallSchedule](docs/GroupRemoteInfoDatadogOnCallSchedule.md)
  - [GroupRemoteInfoDevinGroup](docs/GroupRemoteInfoDevinGroup.md)
+ - [GroupRemoteInfoDocusignGroup](docs/GroupRemoteInfoDocusignGroup.md)
+ - [GroupRemoteInfoDocusignSigningGroup](docs/GroupRemoteInfoDocusignSigningGroup.md)
  - [GroupRemoteInfoDuoGroup](docs/GroupRemoteInfoDuoGroup.md)
  - [GroupRemoteInfoGithubEnterpriseTeam](docs/GroupRemoteInfoGithubEnterpriseTeam.md)
  - [GroupRemoteInfoGithubTeam](docs/GroupRemoteInfoGithubTeam.md)
@@ -372,19 +591,36 @@ Class | Method | HTTP request | Description
  - [GroupRemoteInfoGrafanaTeam](docs/GroupRemoteInfoGrafanaTeam.md)
  - [GroupRemoteInfoHubspotTeam](docs/GroupRemoteInfoHubspotTeam.md)
  - [GroupRemoteInfoIncidentioOnCallSchedule](docs/GroupRemoteInfoIncidentioOnCallSchedule.md)
+ - [GroupRemoteInfoJiraGroup](docs/GroupRemoteInfoJiraGroup.md)
  - [GroupRemoteInfoLdapGroup](docs/GroupRemoteInfoLdapGroup.md)
+ - [GroupRemoteInfoLinearTeam](docs/GroupRemoteInfoLinearTeam.md)
+ - [GroupRemoteInfoMiroTeam](docs/GroupRemoteInfoMiroTeam.md)
+ - [GroupRemoteInfoMiroUserGroup](docs/GroupRemoteInfoMiroUserGroup.md)
  - [GroupRemoteInfoOktaGroup](docs/GroupRemoteInfoOktaGroup.md)
  - [GroupRemoteInfoOktaGroupRule](docs/GroupRemoteInfoOktaGroupRule.md)
+ - [GroupRemoteInfoOneloginGroup](docs/GroupRemoteInfoOneloginGroup.md)
+ - [GroupRemoteInfoOneloginRole](docs/GroupRemoteInfoOneloginRole.md)
  - [GroupRemoteInfoPagerdutyOnCallSchedule](docs/GroupRemoteInfoPagerdutyOnCallSchedule.md)
+ - [GroupRemoteInfoRampDepartment](docs/GroupRemoteInfoRampDepartment.md)
+ - [GroupRemoteInfoRampLocation](docs/GroupRemoteInfoRampLocation.md)
+ - [GroupRemoteInfoRipplingDepartment](docs/GroupRemoteInfoRipplingDepartment.md)
+ - [GroupRemoteInfoRipplingSupergroup](docs/GroupRemoteInfoRipplingSupergroup.md)
+ - [GroupRemoteInfoRipplingTeam](docs/GroupRemoteInfoRipplingTeam.md)
  - [GroupRemoteInfoRootlyOnCallSchedule](docs/GroupRemoteInfoRootlyOnCallSchedule.md)
  - [GroupRemoteInfoSlackUserGroup](docs/GroupRemoteInfoSlackUserGroup.md)
  - [GroupRemoteInfoSnowflakeRole](docs/GroupRemoteInfoSnowflakeRole.md)
+ - [GroupRemoteInfoSquareJob](docs/GroupRemoteInfoSquareJob.md)
+ - [GroupRemoteInfoSquareLocation](docs/GroupRemoteInfoSquareLocation.md)
+ - [GroupRemoteInfoTableauGroup](docs/GroupRemoteInfoTableauGroup.md)
  - [GroupRemoteInfoTailscaleGroup](docs/GroupRemoteInfoTailscaleGroup.md)
  - [GroupRemoteInfoTwingateGroup](docs/GroupRemoteInfoTwingateGroup.md)
  - [GroupRemoteInfoTwingateGroupSynced](docs/GroupRemoteInfoTwingateGroupSynced.md)
+ - [GroupRemoteInfoVaultIdentityGroup](docs/GroupRemoteInfoVaultIdentityGroup.md)
  - [GroupRemoteInfoWorkdayUserSecurityGroup](docs/GroupRemoteInfoWorkdayUserSecurityGroup.md)
+ - [GroupRemoteInfoWrikeGroup](docs/GroupRemoteInfoWrikeGroup.md)
  - [GroupRemoteInfoZendeskGroup](docs/GroupRemoteInfoZendeskGroup.md)
  - [GroupRemoteInfoZendeskOrganization](docs/GroupRemoteInfoZendeskOrganization.md)
+ - [GroupRemoteInfoZoomGroup](docs/GroupRemoteInfoZoomGroup.md)
  - [GroupResource](docs/GroupResource.md)
  - [GroupResourceList](docs/GroupResourceList.md)
  - [GroupTypeEnum](docs/GroupTypeEnum.md)
@@ -393,19 +629,55 @@ Class | Method | HTTP request | Description
  - [GroupWithAccessLevel](docs/GroupWithAccessLevel.md)
  - [IdpGroupMapping](docs/IdpGroupMapping.md)
  - [IdpGroupMappingList](docs/IdpGroupMappingList.md)
+ - [IdpStatusFilter](docs/IdpStatusFilter.md)
+ - [IdpUserAttributeMapping](docs/IdpUserAttributeMapping.md)
+ - [IdpUserAttributeMappingList](docs/IdpUserAttributeMappingList.md)
+ - [IdpUserAttributeUseAsEnum](docs/IdpUserAttributeUseAsEnum.md)
+ - [InviteUserInfo](docs/InviteUserInfo.md)
+ - [IpAclSettings](docs/IpAclSettings.md)
+ - [IpZone](docs/IpZone.md)
+ - [IpZoneList](docs/IpZoneList.md)
+ - [LlmGatewayConfig](docs/LlmGatewayConfig.md)
+ - [LlmGatewayHeader](docs/LlmGatewayHeader.md)
+ - [LlmGatewayInfo](docs/LlmGatewayInfo.md)
+ - [LlmIntegration](docs/LlmIntegration.md)
+ - [LlmIntegrationList](docs/LlmIntegrationList.md)
+ - [LlmIntegrationType](docs/LlmIntegrationType.md)
+ - [LlmProvider](docs/LlmProvider.md)
+ - [LlmSettings](docs/LlmSettings.md)
+ - [McpConfigPermission](docs/McpConfigPermission.md)
+ - [McpConfigPlugin](docs/McpConfigPlugin.md)
+ - [McpConfigReport](docs/McpConfigReport.md)
+ - [McpConfigReportResult](docs/McpConfigReportResult.md)
+ - [McpConfigReporter](docs/McpConfigReporter.md)
+ - [McpConfigServer](docs/McpConfigServer.md)
+ - [McpConfigSkill](docs/McpConfigSkill.md)
+ - [McpConfigSubagent](docs/McpConfigSubagent.md)
  - [MessageChannel](docs/MessageChannel.md)
  - [MessageChannelIDList](docs/MessageChannelIDList.md)
  - [MessageChannelList](docs/MessageChannelList.md)
  - [MessageChannelProviderEnum](docs/MessageChannelProviderEnum.md)
+ - [NameMatchType](docs/NameMatchType.md)
  - [OnCallSchedule](docs/OnCallSchedule.md)
  - [OnCallScheduleIDList](docs/OnCallScheduleIDList.md)
  - [OnCallScheduleList](docs/OnCallScheduleList.md)
  - [OnCallScheduleProviderEnum](docs/OnCallScheduleProviderEnum.md)
+ - [OpalAccessPathDetail](docs/OpalAccessPathDetail.md)
+ - [OpalAccessPathEdgeFilter](docs/OpalAccessPathEdgeFilter.md)
+ - [OpalAccessPathQueryBody](docs/OpalAccessPathQueryBody.md)
+ - [OpalAccessQuery](docs/OpalAccessQuery.md)
+ - [OpalAccessQueryResults](docs/OpalAccessQueryResults.md)
+ - [OpalAccessResultEdge](docs/OpalAccessResultEdge.md)
+ - [OpalAccessResultNode](docs/OpalAccessResultNode.md)
  - [OpalNodeQuery](docs/OpalNodeQuery.md)
  - [OpalNodeQueryBody](docs/OpalNodeQueryBody.md)
  - [OpalNodeQueryResults](docs/OpalNodeQueryResults.md)
  - [OpalQueryResultEdge](docs/OpalQueryResultEdge.md)
  - [OpalQueryResultNode](docs/OpalQueryResultNode.md)
+ - [OpalQueryResults](docs/OpalQueryResults.md)
+ - [OpalScript](docs/OpalScript.md)
+ - [OpalScriptList](docs/OpalScriptList.md)
+ - [OpalScriptTypeEnum](docs/OpalScriptTypeEnum.md)
  - [Owner](docs/Owner.md)
  - [PageInfo](docs/PageInfo.md)
  - [PaginatedAccessRulesList](docs/PaginatedAccessRulesList.md)
@@ -413,6 +685,8 @@ Class | Method | HTTP request | Description
  - [PaginatedBundleGroupList](docs/PaginatedBundleGroupList.md)
  - [PaginatedBundleList](docs/PaginatedBundleList.md)
  - [PaginatedBundleResourceList](docs/PaginatedBundleResourceList.md)
+ - [PaginatedCampaignItemsList](docs/PaginatedCampaignItemsList.md)
+ - [PaginatedCampaignsList](docs/PaginatedCampaignsList.md)
  - [PaginatedConfigurationTemplateList](docs/PaginatedConfigurationTemplateList.md)
  - [PaginatedDelegationsList](docs/PaginatedDelegationsList.md)
  - [PaginatedEventList](docs/PaginatedEventList.md)
@@ -420,15 +694,30 @@ Class | Method | HTTP request | Description
  - [PaginatedGroupsList](docs/PaginatedGroupsList.md)
  - [PaginatedOwnersList](docs/PaginatedOwnersList.md)
  - [PaginatedRemoteUsersList](docs/PaginatedRemoteUsersList.md)
+ - [PaginatedRequestTemplateList](docs/PaginatedRequestTemplateList.md)
  - [PaginatedResourcesList](docs/PaginatedResourcesList.md)
+ - [PaginatedRoleAssignmentsList](docs/PaginatedRoleAssignmentsList.md)
+ - [PaginatedScheduledGrantsList](docs/PaginatedScheduledGrantsList.md)
  - [PaginatedTagsList](docs/PaginatedTagsList.md)
  - [PaginatedTokensList](docs/PaginatedTokensList.md)
  - [PaginatedUARsList](docs/PaginatedUARsList.md)
  - [PaginatedUsersList](docs/PaginatedUsersList.md)
+ - [PaginatedViewerCampaignItemsList](docs/PaginatedViewerCampaignItemsList.md)
+ - [Paladin](docs/Paladin.md)
+ - [PaladinConnector](docs/PaladinConnector.md)
+ - [PaladinContextSource](docs/PaladinContextSource.md)
+ - [PaladinContextSourceKind](docs/PaladinContextSourceKind.md)
+ - [PaladinContextSourceList](docs/PaladinContextSourceList.md)
+ - [PaladinContextSourceProvider](docs/PaladinContextSourceProvider.md)
+ - [PaladinList](docs/PaladinList.md)
  - [PropagationStatus](docs/PropagationStatus.md)
  - [PropagationStatusEnum](docs/PropagationStatusEnum.md)
  - [RDSEngineEnum](docs/RDSEngineEnum.md)
  - [RemoteUser](docs/RemoteUser.md)
+ - [RemoveRoleAssignmentInput](docs/RemoveRoleAssignmentInput.md)
+ - [RemoveRoleAssignmentsEntry](docs/RemoveRoleAssignmentsEntry.md)
+ - [RemoveRoleAssignmentsRequest](docs/RemoveRoleAssignmentsRequest.md)
+ - [RemoveRoleAssignmentsResponse](docs/RemoveRoleAssignmentsResponse.md)
  - [Request](docs/Request.md)
  - [RequestApprovalEnum](docs/RequestApprovalEnum.md)
  - [RequestComment](docs/RequestComment.md)
@@ -444,15 +733,31 @@ Class | Method | HTTP request | Description
  - [RequestReviewerStages](docs/RequestReviewerStages.md)
  - [RequestStage](docs/RequestStage.md)
  - [RequestStatusEnum](docs/RequestStatusEnum.md)
+ - [RequestTemplate](docs/RequestTemplate.md)
+ - [RequestTemplateCustomField](docs/RequestTemplateCustomField.md)
+ - [RequestTemplateCustomFieldCalloutMetadata](docs/RequestTemplateCustomFieldCalloutMetadata.md)
+ - [RequestTemplateCustomFieldInput](docs/RequestTemplateCustomFieldInput.md)
+ - [RequestTemplateCustomFieldMetadata](docs/RequestTemplateCustomFieldMetadata.md)
+ - [RequestTemplateCustomFieldMultiChoiceMetadata](docs/RequestTemplateCustomFieldMultiChoiceMetadata.md)
  - [RequestTemplateCustomFieldTypeEnum](docs/RequestTemplateCustomFieldTypeEnum.md)
+ - [RequestabilityReasonEnum](docs/RequestabilityReasonEnum.md)
+ - [RequestableAccessLevel](docs/RequestableAccessLevel.md)
  - [RequestedItem](docs/RequestedItem.md)
  - [Resource](docs/Resource.md)
  - [ResourceAccessLevel](docs/ResourceAccessLevel.md)
+ - [ResourceAccessLevelList](docs/ResourceAccessLevelList.md)
  - [ResourceAccessUser](docs/ResourceAccessUser.md)
  - [ResourceAccessUserList](docs/ResourceAccessUserList.md)
+ - [ResourceConfigurationTemplate](docs/ResourceConfigurationTemplate.md)
+ - [ResourceCustomAccessLevelList](docs/ResourceCustomAccessLevelList.md)
+ - [ResourceCustomAccessLevelResponse](docs/ResourceCustomAccessLevelResponse.md)
  - [ResourceNHI](docs/ResourceNHI.md)
  - [ResourceRemoteInfo](docs/ResourceRemoteInfo.md)
+ - [ResourceRemoteInfoAlicloudEcsInstance](docs/ResourceRemoteInfoAlicloudEcsInstance.md)
+ - [ResourceRemoteInfoAlicloudRamRole](docs/ResourceRemoteInfoAlicloudRamRole.md)
+ - [ResourceRemoteInfoAnthropicRbacRole](docs/ResourceRemoteInfoAnthropicRbacRole.md)
  - [ResourceRemoteInfoAnthropicWorkspace](docs/ResourceRemoteInfoAnthropicWorkspace.md)
+ - [ResourceRemoteInfoAsanaWorkspace](docs/ResourceRemoteInfoAsanaWorkspace.md)
  - [ResourceRemoteInfoAwsAccount](docs/ResourceRemoteInfoAwsAccount.md)
  - [ResourceRemoteInfoAwsEc2Instance](docs/ResourceRemoteInfoAwsEc2Instance.md)
  - [ResourceRemoteInfoAwsEksCluster](docs/ResourceRemoteInfoAwsEksCluster.md)
@@ -461,6 +766,14 @@ Class | Method | HTTP request | Description
  - [ResourceRemoteInfoAwsPermissionSet](docs/ResourceRemoteInfoAwsPermissionSet.md)
  - [ResourceRemoteInfoAwsRdsCluster](docs/ResourceRemoteInfoAwsRdsCluster.md)
  - [ResourceRemoteInfoAwsRdsInstance](docs/ResourceRemoteInfoAwsRdsInstance.md)
+ - [ResourceRemoteInfoAxiomCustomRole](docs/ResourceRemoteInfoAxiomCustomRole.md)
+ - [ResourceRemoteInfoAxiomRole](docs/ResourceRemoteInfoAxiomRole.md)
+ - [ResourceRemoteInfoAzureDevopsOrganization](docs/ResourceRemoteInfoAzureDevopsOrganization.md)
+ - [ResourceRemoteInfoAzureDevopsPipeline](docs/ResourceRemoteInfoAzureDevopsPipeline.md)
+ - [ResourceRemoteInfoAzureDevopsProject](docs/ResourceRemoteInfoAzureDevopsProject.md)
+ - [ResourceRemoteInfoAzureDevopsRepo](docs/ResourceRemoteInfoAzureDevopsRepo.md)
+ - [ResourceRemoteInfoAzureDevopsServiceConnection](docs/ResourceRemoteInfoAzureDevopsServiceConnection.md)
+ - [ResourceRemoteInfoAzureDevopsServicePrincipal](docs/ResourceRemoteInfoAzureDevopsServicePrincipal.md)
  - [ResourceRemoteInfoAzureEnterpriseApp](docs/ResourceRemoteInfoAzureEnterpriseApp.md)
  - [ResourceRemoteInfoAzureEntraIdRole](docs/ResourceRemoteInfoAzureEntraIdRole.md)
  - [ResourceRemoteInfoAzureManagementGroup](docs/ResourceRemoteInfoAzureManagementGroup.md)
@@ -474,18 +787,33 @@ Class | Method | HTTP request | Description
  - [ResourceRemoteInfoAzureSubscription](docs/ResourceRemoteInfoAzureSubscription.md)
  - [ResourceRemoteInfoAzureUserAssignedManagedIdentity](docs/ResourceRemoteInfoAzureUserAssignedManagedIdentity.md)
  - [ResourceRemoteInfoAzureVirtualMachine](docs/ResourceRemoteInfoAzureVirtualMachine.md)
+ - [ResourceRemoteInfoBitwardenOrganization](docs/ResourceRemoteInfoBitwardenOrganization.md)
+ - [ResourceRemoteInfoBoxEnterprise](docs/ResourceRemoteInfoBoxEnterprise.md)
+ - [ResourceRemoteInfoBoxFolder](docs/ResourceRemoteInfoBoxFolder.md)
+ - [ResourceRemoteInfoCalendlyEventType](docs/ResourceRemoteInfoCalendlyEventType.md)
+ - [ResourceRemoteInfoCalendlyRole](docs/ResourceRemoteInfoCalendlyRole.md)
+ - [ResourceRemoteInfoClickhouseConsoleRole](docs/ResourceRemoteInfoClickhouseConsoleRole.md)
  - [ResourceRemoteInfoClickhouseDatabase](docs/ResourceRemoteInfoClickhouseDatabase.md)
  - [ResourceRemoteInfoClickhouseTable](docs/ResourceRemoteInfoClickhouseTable.md)
  - [ResourceRemoteInfoCoupaRole](docs/ResourceRemoteInfoCoupaRole.md)
  - [ResourceRemoteInfoCursorOrganization](docs/ResourceRemoteInfoCursorOrganization.md)
+ - [ResourceRemoteInfoCursorOriginRepository](docs/ResourceRemoteInfoCursorOriginRepository.md)
  - [ResourceRemoteInfoCustomConnector](docs/ResourceRemoteInfoCustomConnector.md)
  - [ResourceRemoteInfoDatabricksAccountServicePrincipal](docs/ResourceRemoteInfoDatabricksAccountServicePrincipal.md)
+ - [ResourceRemoteInfoDatabricksCatalog](docs/ResourceRemoteInfoDatabricksCatalog.md)
+ - [ResourceRemoteInfoDatabricksFunction](docs/ResourceRemoteInfoDatabricksFunction.md)
+ - [ResourceRemoteInfoDatabricksModel](docs/ResourceRemoteInfoDatabricksModel.md)
+ - [ResourceRemoteInfoDatabricksSchema](docs/ResourceRemoteInfoDatabricksSchema.md)
+ - [ResourceRemoteInfoDatabricksService](docs/ResourceRemoteInfoDatabricksService.md)
+ - [ResourceRemoteInfoDatabricksVolume](docs/ResourceRemoteInfoDatabricksVolume.md)
  - [ResourceRemoteInfoDatadogRole](docs/ResourceRemoteInfoDatadogRole.md)
  - [ResourceRemoteInfoDatastaxAstraRole](docs/ResourceRemoteInfoDatastaxAstraRole.md)
  - [ResourceRemoteInfoDevinOrganization](docs/ResourceRemoteInfoDevinOrganization.md)
  - [ResourceRemoteInfoDevinRole](docs/ResourceRemoteInfoDevinRole.md)
+ - [ResourceRemoteInfoDocusignPermissionProfile](docs/ResourceRemoteInfoDocusignPermissionProfile.md)
  - [ResourceRemoteInfoGcpBigQueryDataset](docs/ResourceRemoteInfoGcpBigQueryDataset.md)
  - [ResourceRemoteInfoGcpBigQueryTable](docs/ResourceRemoteInfoGcpBigQueryTable.md)
+ - [ResourceRemoteInfoGcpBillingAccount](docs/ResourceRemoteInfoGcpBillingAccount.md)
  - [ResourceRemoteInfoGcpBucket](docs/ResourceRemoteInfoGcpBucket.md)
  - [ResourceRemoteInfoGcpComputeInstance](docs/ResourceRemoteInfoGcpComputeInstance.md)
  - [ResourceRemoteInfoGcpFolder](docs/ResourceRemoteInfoGcpFolder.md)
@@ -505,44 +833,76 @@ Class | Method | HTTP request | Description
  - [ResourceRemoteInfoGrafanaRole](docs/ResourceRemoteInfoGrafanaRole.md)
  - [ResourceRemoteInfoHubspotRole](docs/ResourceRemoteInfoHubspotRole.md)
  - [ResourceRemoteInfoIlevelAdvancedRole](docs/ResourceRemoteInfoIlevelAdvancedRole.md)
+ - [ResourceRemoteInfoLinearOrganization](docs/ResourceRemoteInfoLinearOrganization.md)
+ - [ResourceRemoteInfoLinearProject](docs/ResourceRemoteInfoLinearProject.md)
+ - [ResourceRemoteInfoMiroBoard](docs/ResourceRemoteInfoMiroBoard.md)
+ - [ResourceRemoteInfoMiroOrganization](docs/ResourceRemoteInfoMiroOrganization.md)
  - [ResourceRemoteInfoNetsuiteRole](docs/ResourceRemoteInfoNetsuiteRole.md)
  - [ResourceRemoteInfoOktaApp](docs/ResourceRemoteInfoOktaApp.md)
  - [ResourceRemoteInfoOktaCustomRole](docs/ResourceRemoteInfoOktaCustomRole.md)
  - [ResourceRemoteInfoOktaStandardRole](docs/ResourceRemoteInfoOktaStandardRole.md)
+ - [ResourceRemoteInfoOneloginApp](docs/ResourceRemoteInfoOneloginApp.md)
  - [ResourceRemoteInfoOpenaiPlatformProject](docs/ResourceRemoteInfoOpenaiPlatformProject.md)
  - [ResourceRemoteInfoOpenaiPlatformServiceAccount](docs/ResourceRemoteInfoOpenaiPlatformServiceAccount.md)
  - [ResourceRemoteInfoOracleFusionRole](docs/ResourceRemoteInfoOracleFusionRole.md)
  - [ResourceRemoteInfoPagerdutyRole](docs/ResourceRemoteInfoPagerdutyRole.md)
+ - [ResourceRemoteInfoRampFund](docs/ResourceRemoteInfoRampFund.md)
+ - [ResourceRemoteInfoRampRole](docs/ResourceRemoteInfoRampRole.md)
  - [ResourceRemoteInfoSalesforcePermissionSet](docs/ResourceRemoteInfoSalesforcePermissionSet.md)
  - [ResourceRemoteInfoSalesforceProfile](docs/ResourceRemoteInfoSalesforceProfile.md)
  - [ResourceRemoteInfoSalesforceRole](docs/ResourceRemoteInfoSalesforceRole.md)
+ - [ResourceRemoteInfoSlackOrganization](docs/ResourceRemoteInfoSlackOrganization.md)
+ - [ResourceRemoteInfoSlackWorkspace](docs/ResourceRemoteInfoSlackWorkspace.md)
  - [ResourceRemoteInfoSnowflakeDatabase](docs/ResourceRemoteInfoSnowflakeDatabase.md)
  - [ResourceRemoteInfoSnowflakeSchema](docs/ResourceRemoteInfoSnowflakeSchema.md)
  - [ResourceRemoteInfoSnowflakeTable](docs/ResourceRemoteInfoSnowflakeTable.md)
+ - [ResourceRemoteInfoSupabaseOrganization](docs/ResourceRemoteInfoSupabaseOrganization.md)
+ - [ResourceRemoteInfoSupabaseProject](docs/ResourceRemoteInfoSupabaseProject.md)
+ - [ResourceRemoteInfoTailscaleRole](docs/ResourceRemoteInfoTailscaleRole.md)
  - [ResourceRemoteInfoTailscaleSsh](docs/ResourceRemoteInfoTailscaleSsh.md)
  - [ResourceRemoteInfoTeleportRole](docs/ResourceRemoteInfoTeleportRole.md)
+ - [ResourceRemoteInfoTrayOrganization](docs/ResourceRemoteInfoTrayOrganization.md)
+ - [ResourceRemoteInfoTrayWorkspace](docs/ResourceRemoteInfoTrayWorkspace.md)
  - [ResourceRemoteInfoTwingateResource](docs/ResourceRemoteInfoTwingateResource.md)
+ - [ResourceRemoteInfoVercelProject](docs/ResourceRemoteInfoVercelProject.md)
+ - [ResourceRemoteInfoVercelRole](docs/ResourceRemoteInfoVercelRole.md)
  - [ResourceRemoteInfoWorkdayRole](docs/ResourceRemoteInfoWorkdayRole.md)
+ - [ResourceRemoteInfoWrikeUserType](docs/ResourceRemoteInfoWrikeUserType.md)
  - [ResourceRemoteInfoZendeskRole](docs/ResourceRemoteInfoZendeskRole.md)
+ - [ResourceRemoteInfoZoomLicense](docs/ResourceRemoteInfoZoomLicense.md)
+ - [ResourceRemoteInfoZoomRole](docs/ResourceRemoteInfoZoomRole.md)
  - [ResourceTypeEnum](docs/ResourceTypeEnum.md)
  - [ResourceUser](docs/ResourceUser.md)
  - [ResourceUserAccessStatus](docs/ResourceUserAccessStatus.md)
  - [ResourceUserAccessStatusEnum](docs/ResourceUserAccessStatusEnum.md)
  - [ResourceWithAccessLevel](docs/ResourceWithAccessLevel.md)
+ - [ReviewCampaignItemDecisionInfo](docs/ReviewCampaignItemDecisionInfo.md)
+ - [ReviewCampaignItemsInfo](docs/ReviewCampaignItemsInfo.md)
+ - [ReviewCampaignItemsResponse](docs/ReviewCampaignItemsResponse.md)
  - [ReviewStageOperator](docs/ReviewStageOperator.md)
  - [ReviewerIDList](docs/ReviewerIDList.md)
  - [ReviewerStage](docs/ReviewerStage.md)
+ - [ReviewerStageEscalation](docs/ReviewerStageEscalation.md)
  - [ReviewerStageList](docs/ReviewerStageList.md)
  - [RiskSensitivityEnum](docs/RiskSensitivityEnum.md)
+ - [RoleAssignment](docs/RoleAssignment.md)
+ - [RoleAssignmentEntityTypeEnum](docs/RoleAssignmentEntityTypeEnum.md)
  - [RolePermissionNameEnum](docs/RolePermissionNameEnum.md)
  - [RolePermissionTargetTypeEnum](docs/RolePermissionTargetTypeEnum.md)
  - [RuleClauses](docs/RuleClauses.md)
  - [RuleConjunction](docs/RuleConjunction.md)
  - [RuleDisjunction](docs/RuleDisjunction.md)
+ - [RunOpalQueryRequest](docs/RunOpalQueryRequest.md)
+ - [ScheduledGrant](docs/ScheduledGrant.md)
+ - [ScheduledGrantMethodEnum](docs/ScheduledGrantMethodEnum.md)
+ - [ScheduledGrantStatusEnum](docs/ScheduledGrantStatusEnum.md)
  - [ScopedRolePermission](docs/ScopedRolePermission.md)
  - [ScopedRolePermissionList](docs/ScopedRolePermissionList.md)
  - [Session](docs/Session.md)
  - [SessionsList](docs/SessionsList.md)
+ - [SetAgentKillSwitchRequest](docs/SetAgentKillSwitchRequest.md)
+ - [SortDirectionEnum](docs/SortDirectionEnum.md)
+ - [StopCampaignRequest](docs/StopCampaignRequest.md)
  - [StringMatchType](docs/StringMatchType.md)
  - [SubEvent](docs/SubEvent.md)
  - [SyncError](docs/SyncError.md)
@@ -560,7 +920,14 @@ Class | Method | HTTP request | Description
  - [UARReviewerAssignmentPolicyEnum](docs/UARReviewerAssignmentPolicyEnum.md)
  - [UARScope](docs/UARScope.md)
  - [UpdateAccessRuleInfo](docs/UpdateAccessRuleInfo.md)
+ - [UpdateAppInfo](docs/UpdateAppInfo.md)
+ - [UpdateCampaignConfigurationInfo](docs/UpdateCampaignConfigurationInfo.md)
+ - [UpdateCampaignInfo](docs/UpdateCampaignInfo.md)
+ - [UpdateCampaignItemReviewersInfo](docs/UpdateCampaignItemReviewersInfo.md)
+ - [UpdateCampaignItemReviewersResult](docs/UpdateCampaignItemReviewersResult.md)
  - [UpdateConfigurationTemplateInfo](docs/UpdateConfigurationTemplateInfo.md)
+ - [UpdateCustomConnectorInfo](docs/UpdateCustomConnectorInfo.md)
+ - [UpdateDelegationRequest](docs/UpdateDelegationRequest.md)
  - [UpdateEventStreamInfo](docs/UpdateEventStreamInfo.md)
  - [UpdateGroupBindingInfo](docs/UpdateGroupBindingInfo.md)
  - [UpdateGroupBindingInfoList](docs/UpdateGroupBindingInfoList.md)
@@ -570,17 +937,42 @@ Class | Method | HTTP request | Description
  - [UpdateGroupUserRequest](docs/UpdateGroupUserRequest.md)
  - [UpdateIdpGroupMappingsRequest](docs/UpdateIdpGroupMappingsRequest.md)
  - [UpdateIdpGroupMappingsRequestMappingsInner](docs/UpdateIdpGroupMappingsRequestMappingsInner.md)
+ - [UpdateIpZoneInfo](docs/UpdateIpZoneInfo.md)
+ - [UpdateLlmGatewayConfig](docs/UpdateLlmGatewayConfig.md)
+ - [UpdateLlmIntegrationInfo](docs/UpdateLlmIntegrationInfo.md)
+ - [UpdateLlmSettingsInfo](docs/UpdateLlmSettingsInfo.md)
+ - [UpdateOpalScriptInfo](docs/UpdateOpalScriptInfo.md)
  - [UpdateOwnerInfo](docs/UpdateOwnerInfo.md)
  - [UpdateOwnerInfoList](docs/UpdateOwnerInfoList.md)
+ - [UpdatePaladinInfo](docs/UpdatePaladinInfo.md)
+ - [UpdateRequestTemplateInfo](docs/UpdateRequestTemplateInfo.md)
+ - [UpdateResourceCustomAccessLevelInfo](docs/UpdateResourceCustomAccessLevelInfo.md)
  - [UpdateResourceInfo](docs/UpdateResourceInfo.md)
  - [UpdateResourceInfoList](docs/UpdateResourceInfoList.md)
  - [UpdateResourceUserRequest](docs/UpdateResourceUserRequest.md)
+ - [UpdateScheduledGrantInfo](docs/UpdateScheduledGrantInfo.md)
+ - [UpdateUserInfo](docs/UpdateUserInfo.md)
  - [User](docs/User.md)
+ - [UserAccess](docs/UserAccess.md)
+ - [UserAccessEntityTypeEnum](docs/UserAccessEntityTypeEnum.md)
+ - [UserAccessLevel](docs/UserAccessLevel.md)
+ - [UserAccessList](docs/UserAccessList.md)
  - [UserAttributeSelector](docs/UserAttributeSelector.md)
  - [UserHrIdpStatusEnum](docs/UserHrIdpStatusEnum.md)
  - [UserIDList](docs/UserIDList.md)
  - [UserList](docs/UserList.md)
+ - [UserManagerFilter](docs/UserManagerFilter.md)
+ - [UserProductRoleEnum](docs/UserProductRoleEnum.md)
+ - [UserRequestabilityCheck](docs/UserRequestabilityCheck.md)
+ - [UserTeamFilter](docs/UserTeamFilter.md)
+ - [UserTitleFilter](docs/UserTitleFilter.md)
+ - [UserVisibilityCheck](docs/UserVisibilityCheck.md)
+ - [ViewerCampaignItem](docs/ViewerCampaignItem.md)
+ - [ViewerCampaignItemReviewDecisionEnum](docs/ViewerCampaignItemReviewDecisionEnum.md)
+ - [ViewerCampaignItemSortFieldEnum](docs/ViewerCampaignItemSortFieldEnum.md)
+ - [ViewerCampaignItemStatusEnum](docs/ViewerCampaignItemStatusEnum.md)
  - [VisibilityInfo](docs/VisibilityInfo.md)
+ - [VisibilityReasonEnum](docs/VisibilityReasonEnum.md)
  - [VisibilityTypeEnum](docs/VisibilityTypeEnum.md)
  - [WebhookApiKeyCredential](docs/WebhookApiKeyCredential.md)
  - [WebhookApiKeyLocationEnum](docs/WebhookApiKeyLocationEnum.md)

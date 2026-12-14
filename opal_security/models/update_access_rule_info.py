@@ -19,23 +19,25 @@ import re  # noqa: F401
 import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
-from typing import Any, ClassVar, Dict, List
+from typing import Any, ClassVar, Dict, List, Optional
 from uuid import UUID
+from opal_security.models.opal_node_query_body import OpalNodeQueryBody
 from opal_security.models.rule_clauses import RuleClauses
 from typing import Optional, Set
 from typing_extensions import Self
 
 class UpdateAccessRuleInfo(BaseModel):
     """
-    # UpdateAccessRuleInfo Object ### Description The `UpdateAccessRuleInfo` object is used as an input to the UpdateAccessRule and CreateAccessRule API.
+    # UpdateAccessRuleInfo Object ### Description The `UpdateAccessRuleInfo` object is used as an input to the UpdateAccessRule and CreateAccessRule API.  Provide at least one of `ruleClauses` (tag CNF) or `query` (Opal Query). Sending both stores them as AND. PUT replaces the whole condition from the body: omit a side to clear it. Empty `ruleClauses` next to `query` (as GET returns for query-only rules) is treated as absent.
     """ # noqa: E501
     name: StrictStr = Field(description="The name of the access rule.")
     description: StrictStr = Field(description="A description of the group.")
     admin_owner_id: UUID = Field(description="The ID of the owner of the group.")
     status: StrictStr = Field(description="The status of the access rule.")
-    rule_clauses: RuleClauses = Field(alias="ruleClauses")
+    rule_clauses: Optional[RuleClauses] = Field(default=None, description="Tag-based CNF conditions. May be sent with `query` (AND). On PUT, omitting this field while sending `query` clears tags. ", alias="ruleClauses")
+    query: Optional[OpalNodeQueryBody] = Field(default=None, description="Opal Query defining the user set (same NODE filter body as `POST /queries/run`). May be sent with `ruleClauses` (AND). On PUT, omitting this field while sending `ruleClauses` clears the query. Nested AND/OR, job title / team / manager, and has-access filters are supported. ")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["name", "description", "admin_owner_id", "status", "ruleClauses"]
+    __properties: ClassVar[List[str]] = ["name", "description", "admin_owner_id", "status", "ruleClauses", "query"]
 
     @field_validator('status')
     def status_validate_enum(cls, value):
@@ -88,6 +90,9 @@ class UpdateAccessRuleInfo(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of rule_clauses
         if self.rule_clauses:
             _dict['ruleClauses'] = self.rule_clauses.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of query
+        if self.query:
+            _dict['query'] = self.query.to_dict()
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -109,7 +114,8 @@ class UpdateAccessRuleInfo(BaseModel):
             "description": obj.get("description"),
             "admin_owner_id": obj.get("admin_owner_id"),
             "status": obj.get("status"),
-            "ruleClauses": RuleClauses.from_dict(obj["ruleClauses"]) if obj.get("ruleClauses") is not None else None
+            "ruleClauses": RuleClauses.from_dict(obj["ruleClauses"]) if obj.get("ruleClauses") is not None else None,
+            "query": OpalNodeQueryBody.from_dict(obj["query"]) if obj.get("query") is not None else None
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

@@ -12,6 +12,7 @@ Name | Type | Description | Notes
 **user_full_name** | **str** | The user&#39;s full name. | [optional] 
 **user_email** | **str** | The user&#39;s email address. | [optional] 
 **comment** | **str** | The content of the comment. | 
+**posted_via_user_id** | **UUID** | The service user that posted the comment for &#x60;user_id&#x60; through an integration, using &#x60;acting_user_id&#x60;. Unset when the user commented directly. | [optional] 
 
 ## Example
 

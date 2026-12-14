@@ -35,8 +35,9 @@ class RequestComment(BaseModel):
     user_full_name: Optional[StrictStr] = Field(default=None, description="The user's full name.")
     user_email: Optional[StrictStr] = Field(default=None, description="The user's email address.")
     comment: StrictStr = Field(description="The content of the comment.")
+    posted_via_user_id: Optional[UUID] = Field(default=None, description="The service user that posted the comment for `user_id` through an integration, using `acting_user_id`. Unset when the user commented directly.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["created_at", "request_id", "user_id", "user_full_name", "user_email", "comment"]
+    __properties: ClassVar[List[str]] = ["created_at", "request_id", "user_id", "user_full_name", "user_email", "comment", "posted_via_user_id"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -101,7 +102,8 @@ class RequestComment(BaseModel):
             "user_id": obj.get("user_id"),
             "user_full_name": obj.get("user_full_name"),
             "user_email": obj.get("user_email"),
-            "comment": obj.get("comment")
+            "comment": obj.get("comment"),
+            "posted_via_user_id": obj.get("posted_via_user_id")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

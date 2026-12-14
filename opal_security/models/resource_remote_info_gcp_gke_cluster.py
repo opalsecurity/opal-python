@@ -28,8 +28,10 @@ class ResourceRemoteInfoGcpGkeCluster(BaseModel):
     Remote info for GCP GKE cluster.
     """ # noqa: E501
     cluster_name: StrictStr = Field(description="The name of the GKE cluster.")
+    project_id: StrictStr = Field(description="The id of the project the cluster is in.")
+    location: StrictStr = Field(description="The region or zone of the cluster.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["cluster_name"]
+    __properties: ClassVar[List[str]] = ["cluster_name", "project_id", "location"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -89,7 +91,9 @@ class ResourceRemoteInfoGcpGkeCluster(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "cluster_name": obj.get("cluster_name")
+            "cluster_name": obj.get("cluster_name"),
+            "project_id": obj.get("project_id"),
+            "location": obj.get("location")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

@@ -21,7 +21,7 @@ from typing_extensions import Self
 
 class ApiAccessLevelEnum(str, Enum):
     """
-    The access level of an API token.
+    The access level of an API token. AGENT_HOOKS tokens are made only by the Claude Code hook kit's browser sign-in and can only report agent activity. INFERENCE_HOOK tokens are made only on the Inference hooks setup page and can only call the inference hook endpoints. AGENT_GATEWAY tokens are made only by Setup > LiteLLM and can only reach one LiteLLM gateway's routes. None of these can be created through this API.
     """
 
     """
@@ -29,6 +29,9 @@ class ApiAccessLevelEnum(str, Enum):
     """
     READ_ONLY = 'READ_ONLY'
     FULL_ACCESS = 'FULL_ACCESS'
+    AGENT_HOOKS = 'AGENT_HOOKS'
+    INFERENCE_HOOK = 'INFERENCE_HOOK'
+    AGENT_GATEWAY = 'AGENT_GATEWAY'
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:
