@@ -1,6 +1,6 @@
 # AccessRelationshipFilters
 
-Filters the returned nodes by the access edges connected to them. When `isAccessibleBy` and `hasAccessTo` are provided, the returned nodes must satisfy both edge constraints simultaneously. 
+Filters the returned nodes by the access edges connected to them. When `isAccessibleBy` and `hasAccessTo` are provided, the returned nodes must satisfy both edge constraints simultaneously. Supports nested composition via `allOf` / `anyOf` / `not`, and `directOnly` to restrict matching to direct grants. 
 
 ## Properties
 
@@ -8,6 +8,10 @@ Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **is_accessible_by** | [**AccessEntityFilters**](AccessEntityFilters.md) | Inbound-edge filter. The returned node must be accessible by at least one entity matching this filter. | [optional] 
 **has_access_to** | [**AccessEntityFilters**](AccessEntityFilters.md) | Outbound-edge filter. The returned node must have access to at least one entity matching this filter. | [optional] 
+**direct_only** | **bool** | When true, &#x60;hasAccessTo&#x60; / &#x60;isAccessibleBy&#x60; match only direct role assignments (no nested group membership expansion).  | [optional] 
+**all_of** | [**List[AccessRelationshipFilters]**](AccessRelationshipFilters.md) | Nested access filters that must all match (logical AND).  | [optional] 
+**any_of** | [**List[AccessRelationshipFilters]**](AccessRelationshipFilters.md) | Nested access filters where at least one must match (logical OR).  | [optional] 
+**var_not** | **object** | Excludes nodes matching the embedded access filter (logical NOT).  | [optional] 
 
 ## Example
 

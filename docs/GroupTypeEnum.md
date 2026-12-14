@@ -48,6 +48,8 @@ The type of the group.
 
 * `ROOTLY_ON_CALL_SCHEDULE` (value: `'ROOTLY_ON_CALL_SCHEDULE'`)
 
+* `DATADOG_ON_CALL_SCHEDULE` (value: `'DATADOG_ON_CALL_SCHEDULE'`)
+
 * `DEVIN_GROUP` (value: `'DEVIN_GROUP'`)
 
 * `GIT_HUB_ENTERPRISE_TEAM` (value: `'GIT_HUB_ENTERPRISE_TEAM'`)
@@ -58,6 +60,10 @@ The type of the group.
 
 * `SLACK_USER_GROUP` (value: `'SLACK_USER_GROUP'`)
 
+* `CURSOR_GROUP` (value: `'CURSOR_GROUP'`)
+
+* `ANTHROPIC_RBAC_GROUP` (value: `'ANTHROPIC_RBAC_GROUP'`)
+
 * `TWINGATE_GROUP` (value: `'TWINGATE_GROUP'`)
 
 * `TWINGATE_GROUP_SYNCED` (value: `'TWINGATE_GROUP_SYNCED'`)
@@ -67,6 +73,58 @@ The type of the group.
 * `ZENDESK_ORGANIZATION` (value: `'ZENDESK_ORGANIZATION'`)
 
 * `HUBSPOT_TEAM` (value: `'HUBSPOT_TEAM'`)
+
+* `TABLEAU_GROUP` (value: `'TABLEAU_GROUP'`)
+
+* `CONFLUENCE_GROUP` (value: `'CONFLUENCE_GROUP'`)
+
+* `JIRA_GROUP` (value: `'JIRA_GROUP'`)
+
+* `DOCUSIGN_GROUP` (value: `'DOCUSIGN_GROUP'`)
+
+* `ZOOM_GROUP` (value: `'ZOOM_GROUP'`)
+
+* `LINEAR_TEAM` (value: `'LINEAR_TEAM'`)
+
+* `RAMP_DEPARTMENT` (value: `'RAMP_DEPARTMENT'`)
+
+* `RAMP_LOCATION` (value: `'RAMP_LOCATION'`)
+
+* `WRIKE_GROUP` (value: `'WRIKE_GROUP'`)
+
+* `AXIOM_GROUP` (value: `'AXIOM_GROUP'`)
+
+* `BOX_GROUP` (value: `'BOX_GROUP'`)
+
+* `VAULT_IDENTITY_GROUP` (value: `'VAULT_IDENTITY_GROUP'`)
+
+* `ACTIVECAMPAIGN_GROUP` (value: `'ACTIVECAMPAIGN_GROUP'`)
+
+* `AHA_TEAM` (value: `'AHA_TEAM'`)
+
+* `ASANA_TEAM` (value: `'ASANA_TEAM'`)
+
+* `BITWARDEN_GROUP` (value: `'BITWARDEN_GROUP'`)
+
+* `CALENDLY_GROUP` (value: `'CALENDLY_GROUP'`)
+
+* `MIRO_TEAM` (value: `'MIRO_TEAM'`)
+
+* `MIRO_USER_GROUP` (value: `'MIRO_USER_GROUP'`)
+
+* `ONELOGIN_ROLE` (value: `'ONELOGIN_ROLE'`)
+
+* `ONELOGIN_GROUP` (value: `'ONELOGIN_GROUP'`)
+
+* `SQUARE_LOCATION` (value: `'SQUARE_LOCATION'`)
+
+* `SQUARE_JOB` (value: `'SQUARE_JOB'`)
+
+* `RIPPLING_DEPARTMENT` (value: `'RIPPLING_DEPARTMENT'`)
+
+* `RIPPLING_TEAM` (value: `'RIPPLING_TEAM'`)
+
+* `RIPPLING_SUPERGROUP` (value: `'RIPPLING_SUPERGROUP'`)
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

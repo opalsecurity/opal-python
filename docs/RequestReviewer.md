@@ -9,6 +9,7 @@ Name | Type | Description | Notes
 **id** | **UUID** | The unique identifier of the reviewer | 
 **full_name** | **str** | The user&#39;s full name. | [optional] 
 **status** | **str** | The status of this reviewer&#39;s review | 
+**decided_via_user_id** | **UUID** | The service user that sent this reviewer&#39;s decision through an integration, using &#x60;acting_user_id&#x60;. Unset when the reviewer decided directly. | [optional] 
 
 ## Example
 

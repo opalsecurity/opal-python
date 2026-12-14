@@ -11,7 +11,9 @@ Name | Type | Description | Notes
 **description** | **str** | A description of the group. | 
 **admin_owner_id** | **UUID** | The ID of the owner of the group. | 
 **status** | **str** | The status of the access rule. | 
-**rule_clauses** | [**RuleClauses**](RuleClauses.md) |  | 
+**rule_clauses** | [**RuleClauses**](RuleClauses.md) | Tag-based CNF conditions. Present for tag-only rules, tags-as-query rules, and hybrids (tags AND an Opal Query). Empty &#x60;when.clauses&#x60; for pure Opal Query rules.  | 
+**query** | [**OpalNodeQueryBody**](OpalNodeQueryBody.md) | Opal Query defining the user set when this rule uses one. For hybrids, both &#x60;ruleClauses&#x60; and &#x60;query&#x60; are set (AND). Omitted for tag-only rules and when the REST dialect cannot express the stored filter. Same NODE filter body as &#x60;POST /queries/run&#x60;.  | [optional] 
+**uses_opal_query** | **bool** | True when the access rule stores an Opal Query (including hybrids). &#x60;query&#x60; is set when the REST dialect can express that filter; it is omitted for filters the API cannot express (e.g. risk, identity detection, agent fields). Rely on this flag, not only on whether &#x60;query&#x60; is present.  | [optional] 
 
 ## Example
 
