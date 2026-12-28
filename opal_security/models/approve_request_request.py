@@ -18,8 +18,9 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from uuid import UUID
 from opal_security.models.request_approval_enum import RequestApprovalEnum
 from typing import Optional, Set
 from typing_extensions import Self
@@ -28,10 +29,12 @@ class ApproveRequestRequest(BaseModel):
     """
     ApproveRequestRequest
     """ # noqa: E501
+    acting_user_id: Optional[UUID] = Field(default=None, description="Approve as this Opal user instead of the caller. Only for service users an admin has allowed to act for users, in organizations with the feature enabled. The user must be active in the identity provider and be a reviewer on the request's current stage and not the request's target; the decision counts as theirs. Requests that require MFA to approve, and ADMIN level, are rejected.")
     level: RequestApprovalEnum
     comment: Optional[StrictStr] = Field(default=None, description="Optional comment for the approval")
+    expected_revision: Optional[StrictInt] = Field(default=None, description="The request's `revision` when you loaded it. If the requester has edited the request since, the approval fails with 409 and nothing is approved. Omit it to approve whatever the current version is.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["level", "comment"]
+    __properties: ClassVar[List[str]] = ["acting_user_id", "level", "comment", "expected_revision"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -91,8 +94,10 @@ class ApproveRequestRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "acting_user_id": obj.get("acting_user_id"),
             "level": obj.get("level"),
-            "comment": obj.get("comment")
+            "comment": obj.get("comment"),
+            "expected_revision": obj.get("expected_revision")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

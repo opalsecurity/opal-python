@@ -21,6 +21,8 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from opal_security.models.event_stream_connection_type_enum import EventStreamConnectionTypeEnum
+from opal_security.models.s3_destination import S3Destination
+from opal_security.models.sqs_destination import SQSDestination
 from opal_security.models.webhook_credentials import WebhookCredentials
 from typing import Optional, Set
 from typing_extensions import Self
@@ -33,8 +35,10 @@ class CreateEventStreamInfo(BaseModel):
     connection_type: EventStreamConnectionTypeEnum
     webhook_url: Optional[StrictStr] = Field(default=None, description="The webhook URL. Required when connection_type is WEBHOOK.")
     credentials: Optional[WebhookCredentials] = None
+    s3: Optional[S3Destination] = None
+    sqs: Optional[SQSDestination] = None
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["name", "connection_type", "webhook_url", "credentials"]
+    __properties: ClassVar[List[str]] = ["name", "connection_type", "webhook_url", "credentials", "s3", "sqs"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -80,6 +84,12 @@ class CreateEventStreamInfo(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of credentials
         if self.credentials:
             _dict['credentials'] = self.credentials.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of s3
+        if self.s3:
+            _dict['s3'] = self.s3.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of sqs
+        if self.sqs:
+            _dict['sqs'] = self.sqs.to_dict()
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -100,7 +110,9 @@ class CreateEventStreamInfo(BaseModel):
             "name": obj.get("name"),
             "connection_type": obj.get("connection_type"),
             "webhook_url": obj.get("webhook_url"),
-            "credentials": WebhookCredentials.from_dict(obj["credentials"]) if obj.get("credentials") is not None else None
+            "credentials": WebhookCredentials.from_dict(obj["credentials"]) if obj.get("credentials") is not None else None,
+            "s3": S3Destination.from_dict(obj["s3"]) if obj.get("s3") is not None else None,
+            "sqs": SQSDestination.from_dict(obj["sqs"]) if obj.get("sqs") is not None else None
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

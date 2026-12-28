@@ -68,6 +68,12 @@ Granular subtype of an entity.
 
 * `AWS_SSO_PERMISSION_SET` (value: `'AWS_SSO_PERMISSION_SET'`)
 
+* `AWS_AGENTCORE_GATEWAY` (value: `'AWS_AGENTCORE_GATEWAY'`)
+
+* `AWS_AGENTCORE_GATEWAY_TARGET` (value: `'AWS_AGENTCORE_GATEWAY_TARGET'`)
+
+* `AWS_AGENTCORE_GATEWAY_TOOL` (value: `'AWS_AGENTCORE_GATEWAY_TOOL'`)
+
 * `AZURE_MANAGEMENT_GROUP` (value: `'AZURE_MANAGEMENT_GROUP'`)
 
 * `AZURE_RESOURCE_GROUP` (value: `'AZURE_RESOURCE_GROUP'`)
@@ -75,6 +81,8 @@ Granular subtype of an entity.
 * `AZURE_SUBSCRIPTION` (value: `'AZURE_SUBSCRIPTION'`)
 
 * `AZURE_VIRTUAL_MACHINE` (value: `'AZURE_VIRTUAL_MACHINE'`)
+
+* `AZURE_APP_SERVICE` (value: `'AZURE_APP_SERVICE'`)
 
 * `AZURE_STORAGE_ACCOUNT` (value: `'AZURE_STORAGE_ACCOUNT'`)
 
@@ -98,6 +106,8 @@ Granular subtype of an entity.
 
 * `CUSTOM_CONNECTOR` (value: `'CUSTOM_CONNECTOR'`)
 
+* `CUSTOM_CONNECTOR_PRINCIPAL` (value: `'CUSTOM_CONNECTOR_PRINCIPAL'`)
+
 * `GCP_ORGANIZATION` (value: `'GCP_ORGANIZATION'`)
 
 * `GCP_BUCKET` (value: `'GCP_BUCKET'`)
@@ -120,6 +130,8 @@ Granular subtype of an entity.
 
 * `GCP_SERVICE_ACCOUNT` (value: `'GCP_SERVICE_ACCOUNT'`)
 
+* `GCP_BILLING_ACCOUNT` (value: `'GCP_BILLING_ACCOUNT'`)
+
 * `GIT_HUB_REPO` (value: `'GIT_HUB_REPO'`)
 
 * `GIT_HUB_ORG_ROLE` (value: `'GIT_HUB_ORG_ROLE'`)
@@ -135,6 +147,8 @@ Granular subtype of an entity.
 * `OKTA_APP` (value: `'OKTA_APP'`)
 
 * `OKTA_ROLE` (value: `'OKTA_ROLE'`)
+
+* `OPAL_FEATURE_ROLE` (value: `'OPAL_FEATURE_ROLE'`)
 
 * `OPAL_ROLE` (value: `'OPAL_ROLE'`)
 
@@ -171,6 +185,20 @@ Granular subtype of an entity.
 * `DATABRICKS_ACCOUNT_SERVICE_PRINCIPAL` (value: `'DATABRICKS_ACCOUNT_SERVICE_PRINCIPAL'`)
 
 * `ILEVEL_ADVANCED_ROLE` (value: `'ILEVEL_ADVANCED_ROLE'`)
+
+* `DATABRICKS_CATALOG` (value: `'DATABRICKS_CATALOG'`)
+
+* `DATABRICKS_SCHEMA` (value: `'DATABRICKS_SCHEMA'`)
+
+* `DATABRICKS_VOLUME` (value: `'DATABRICKS_VOLUME'`)
+
+* `DATABRICKS_FUNCTION` (value: `'DATABRICKS_FUNCTION'`)
+
+* `DATABRICKS_MODEL` (value: `'DATABRICKS_MODEL'`)
+
+* `DATABRICKS_SERVICE` (value: `'DATABRICKS_SERVICE'`)
+
+* `DATABRICKS_MCP_SERVER` (value: `'DATABRICKS_MCP_SERVER'`)
 
 [[Back to Model list]](../README.md#documentation-for-models) [[Back to API list]](../README.md#documentation-for-api-endpoints) [[Back to README]](../README.md)
 

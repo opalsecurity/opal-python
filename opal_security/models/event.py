@@ -39,9 +39,12 @@ class Event(BaseModel):
     actor_ip_address: Optional[StrictStr] = Field(default=None, description="The IP address of the event actor.")
     api_token_name: Optional[StrictStr] = Field(default=None, description="The name of the API token used to create the event.")
     api_token_preview: Optional[StrictStr] = Field(default=None, description="The preview of the API token used to create the event.")
+    acting_user_id: Optional[UUID] = Field(default=None, description="Set when the actor, a service user, passed `acting_user_id` to say it acted for this person in an integration. Opal records this as the service user's claim and does not verify it; `actor_user_id` is always the identity that authenticated.")
+    acting_user_name: Optional[StrictStr] = Field(default=None, description="The name of the acting user.")
+    acting_user_email: Optional[StrictStr] = Field(default=None, description="The email of the acting user.")
     sub_events: Optional[List[SubEvent]] = None
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["event_id", "actor_user_id", "actor_name", "actor_email", "event_type", "created_at", "actor_ip_address", "api_token_name", "api_token_preview", "sub_events"]
+    __properties: ClassVar[List[str]] = ["event_id", "actor_user_id", "actor_name", "actor_email", "event_type", "created_at", "actor_ip_address", "api_token_name", "api_token_preview", "acting_user_id", "acting_user_name", "acting_user_email", "sub_events"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -122,6 +125,9 @@ class Event(BaseModel):
             "actor_ip_address": obj.get("actor_ip_address"),
             "api_token_name": obj.get("api_token_name"),
             "api_token_preview": obj.get("api_token_preview"),
+            "acting_user_id": obj.get("acting_user_id"),
+            "acting_user_name": obj.get("acting_user_name"),
+            "acting_user_email": obj.get("acting_user_email"),
             "sub_events": [SubEvent.from_dict(_item) for _item in obj["sub_events"]] if obj.get("sub_events") is not None else None
         })
         # store additional fields in additional_properties

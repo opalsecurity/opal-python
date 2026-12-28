@@ -20,6 +20,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from uuid import UUID
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -29,8 +30,9 @@ class AddGroupUserRequest(BaseModel):
     """ # noqa: E501
     duration_minutes: StrictInt = Field(description="The duration for which the group can be accessed (in minutes). Use 0 to set to indefinite.")
     access_level_remote_id: Optional[StrictStr] = Field(default=None, description="The remote ID of the access level to grant to this user. If omitted, the default access level remote ID value (empty string) is used.")
+    acting_user_id: Optional[UUID] = Field(default=None, description="Record this Opal user as the actor of the membership add in the audit event instead of the caller. Only for service users an admin has allowed to act for users, in organizations with the feature enabled. The named user must be a person (not a service user) in the caller's organization and active in the identity provider. Authorization is unchanged: the caller still needs permission to edit assignments on the group. The named user's own permissions on the group are not evaluated.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["duration_minutes", "access_level_remote_id"]
+    __properties: ClassVar[List[str]] = ["duration_minutes", "access_level_remote_id", "acting_user_id"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -91,7 +93,8 @@ class AddGroupUserRequest(BaseModel):
 
         _obj = cls.model_validate({
             "duration_minutes": obj.get("duration_minutes"),
-            "access_level_remote_id": obj.get("access_level_remote_id")
+            "access_level_remote_id": obj.get("access_level_remote_id"),
+            "acting_user_id": obj.get("acting_user_id")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

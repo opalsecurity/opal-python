@@ -5,7 +5,7 @@ All URIs are relative to *https://api.opal.dev/v1*
 Method | HTTP request | Description
 ------------- | ------------- | -------------
 [**create_access_rule**](AccessRulesApi.md#create_access_rule) | **POST** /access-rules | 
-[**get_access_rule**](AccessRulesApi.md#get_access_rule) | **GET** /access-rules/{access_rule_id} | 
+[**get_access_rule**](AccessRulesApi.md#get_access_rule) | **GET** /access-rules/{access_rule_id} | Get access rule by ID
 [**get_access_rules**](AccessRulesApi.md#get_access_rules) | **GET** /access-rules | 
 [**update_access_rule**](AccessRulesApi.md#update_access_rule) | **PUT** /access-rules/{access_rule_id} | 
 
@@ -91,6 +91,8 @@ Name | Type | Description  | Notes
 # **get_access_rule**
 > AccessRule get_access_rule(access_rule_id)
 
+Get access rule by ID
+
 Returns a list of access rule config given the group_id of the access rule.
 
 ### Example
@@ -128,6 +130,7 @@ with opal_security.ApiClient(configuration) as api_client:
     access_rule_id = UUID('1b978423-db0a-4037-a4cf-f79c60cb67b3') # UUID | The access rule ID (group ID) of the access rule.
 
     try:
+        # Get access rule by ID
         api_response = api_instance.get_access_rule(access_rule_id)
         print("The response of AccessRulesApi->get_access_rule:\n")
         pprint(api_response)

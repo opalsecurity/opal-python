@@ -21,6 +21,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
+from uuid import UUID
 from typing import Optional, Set
 from typing_extensions import Self
 
@@ -28,10 +29,11 @@ class UpdateResourceUserRequest(BaseModel):
     """
     UpdateResourceUserRequest
     """ # noqa: E501
-    duration_minutes: Annotated[int, Field(le=525960, strict=True)] = Field(description="The updated duration for which the resource can be accessed (in minutes). Use 0 for indefinite.")
+    duration_minutes: Annotated[int, Field(le=153722867, strict=True)] = Field(description="The updated duration for which the resource can be accessed (in minutes). Use 0 for indefinite.")
     access_level_remote_id: Optional[StrictStr] = Field(default=None, description="The updated remote ID of the access level granted to this user.")
+    acting_user_id: Optional[UUID] = Field(default=None, description="Record this Opal user as the actor of the access change in the audit event instead of the caller. Only for service users an admin has allowed to act for users, in organizations with the feature enabled. The named user must be a person (not a service user) in the caller's organization and active in the identity provider. Authorization is unchanged: the caller still needs permission to edit assignments on the resource. The named user's own permissions on the resource are not evaluated.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["duration_minutes", "access_level_remote_id"]
+    __properties: ClassVar[List[str]] = ["duration_minutes", "access_level_remote_id", "acting_user_id"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -92,7 +94,8 @@ class UpdateResourceUserRequest(BaseModel):
 
         _obj = cls.model_validate({
             "duration_minutes": obj.get("duration_minutes"),
-            "access_level_remote_id": obj.get("access_level_remote_id")
+            "access_level_remote_id": obj.get("access_level_remote_id"),
+            "acting_user_id": obj.get("acting_user_id")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

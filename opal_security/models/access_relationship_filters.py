@@ -18,7 +18,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, StrictBool
 from typing import Any, ClassVar, Dict, List, Optional
 from opal_security.models.access_entity_filters import AccessEntityFilters
 from typing import Optional, Set
@@ -26,12 +26,16 @@ from typing_extensions import Self
 
 class AccessRelationshipFilters(BaseModel):
     """
-    Filters the returned nodes by the access edges connected to them. When `isAccessibleBy` and `hasAccessTo` are provided, the returned nodes must satisfy both edge constraints simultaneously. 
+    Filters the returned nodes by the access edges connected to them. When `isAccessibleBy` and `hasAccessTo` are provided, the returned nodes must satisfy both edge constraints simultaneously. Supports nested composition via `allOf` / `anyOf` / `not`, and `directOnly` to restrict matching to direct grants. 
     """ # noqa: E501
     is_accessible_by: Optional[AccessEntityFilters] = Field(default=None, description="Inbound-edge filter. The returned node must be accessible by at least one entity matching this filter.", alias="isAccessibleBy")
     has_access_to: Optional[AccessEntityFilters] = Field(default=None, description="Outbound-edge filter. The returned node must have access to at least one entity matching this filter.", alias="hasAccessTo")
+    direct_only: Optional[StrictBool] = Field(default=None, description="When true, `hasAccessTo` / `isAccessibleBy` match only direct role assignments (no nested group membership expansion). ", alias="directOnly")
+    all_of: Optional[List[AccessRelationshipFilters]] = Field(default=None, description="Nested access filters that must all match (logical AND). ", alias="allOf")
+    any_of: Optional[List[AccessRelationshipFilters]] = Field(default=None, description="Nested access filters where at least one must match (logical OR). ", alias="anyOf")
+    var_not: Optional[Dict[str, Any]] = Field(default=None, description="Excludes nodes matching the embedded access filter (logical NOT). ", alias="not")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["isAccessibleBy", "hasAccessTo"]
+    __properties: ClassVar[List[str]] = ["isAccessibleBy", "hasAccessTo", "directOnly", "allOf", "anyOf", "not"]
 
     model_config = ConfigDict(
         populate_by_name=True,
@@ -80,6 +84,20 @@ class AccessRelationshipFilters(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of has_access_to
         if self.has_access_to:
             _dict['hasAccessTo'] = self.has_access_to.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of each item in all_of (list)
+        _items = []
+        if self.all_of:
+            for _item_all_of in self.all_of:
+                if _item_all_of:
+                    _items.append(_item_all_of.to_dict())
+            _dict['allOf'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in any_of (list)
+        _items = []
+        if self.any_of:
+            for _item_any_of in self.any_of:
+                if _item_any_of:
+                    _items.append(_item_any_of.to_dict())
+            _dict['anyOf'] = _items
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -98,7 +116,11 @@ class AccessRelationshipFilters(BaseModel):
 
         _obj = cls.model_validate({
             "isAccessibleBy": AccessEntityFilters.from_dict(obj["isAccessibleBy"]) if obj.get("isAccessibleBy") is not None else None,
-            "hasAccessTo": AccessEntityFilters.from_dict(obj["hasAccessTo"]) if obj.get("hasAccessTo") is not None else None
+            "hasAccessTo": AccessEntityFilters.from_dict(obj["hasAccessTo"]) if obj.get("hasAccessTo") is not None else None,
+            "directOnly": obj.get("directOnly"),
+            "allOf": [AccessRelationshipFilters.from_dict(_item) for _item in obj["allOf"]] if obj.get("allOf") is not None else None,
+            "anyOf": [AccessRelationshipFilters.from_dict(_item) for _item in obj["anyOf"]] if obj.get("anyOf") is not None else None,
+            "not": obj.get("not")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():
@@ -107,4 +129,6 @@ class AccessRelationshipFilters(BaseModel):
 
         return _obj
 
+# TODO: Rewrite to not use raise_errors
+AccessRelationshipFilters.model_rebuild(raise_errors=False)
 

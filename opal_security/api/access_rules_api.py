@@ -334,7 +334,7 @@ class AccessRulesApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> AccessRule:
-        """get_access_rule
+        """Get access rule by ID
 
         Returns a list of access rule config given the group_id of the access rule.
 
@@ -401,7 +401,7 @@ class AccessRulesApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[AccessRule]:
-        """get_access_rule
+        """Get access rule by ID
 
         Returns a list of access rule config given the group_id of the access rule.
 
@@ -468,7 +468,7 @@ class AccessRulesApi:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """get_access_rule
+        """Get access rule by ID
 
         Returns a list of access rule config given the group_id of the access rule.
 

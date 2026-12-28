@@ -10,6 +10,8 @@ Name | Type | Description | Notes
 **enabled** | **bool** | Whether the event stream should be enabled. | [optional] 
 **webhook_url** | **str** | Updated webhook URL. | [optional] 
 **credentials** | [**WebhookCredentials**](WebhookCredentials.md) |  | [optional] 
+**s3** | [**S3Destination**](S3Destination.md) |  | [optional] 
+**sqs** | [**SQSDestination**](SQSDestination.md) |  | [optional] 
 
 ## Example
 
