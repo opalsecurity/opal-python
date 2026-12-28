@@ -18,9 +18,10 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr, field_validator
-from typing import Any, ClassVar, Dict, List
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr, field_validator
+from typing import Any, ClassVar, Dict, List, Optional
 from uuid import UUID
+from opal_security.models.opal_node_query_body import OpalNodeQueryBody
 from opal_security.models.rule_clauses import RuleClauses
 from typing import Optional, Set
 from typing_extensions import Self
@@ -34,9 +35,11 @@ class AccessRule(BaseModel):
     description: StrictStr = Field(description="A description of the group.")
     admin_owner_id: UUID = Field(description="The ID of the owner of the group.")
     status: StrictStr = Field(description="The status of the access rule.")
-    rule_clauses: RuleClauses = Field(alias="ruleClauses")
+    rule_clauses: RuleClauses = Field(description="Tag-based CNF conditions. Present for tag-only rules, tags-as-query rules, and hybrids (tags AND an Opal Query). Empty `when.clauses` for pure Opal Query rules. ", alias="ruleClauses")
+    query: Optional[OpalNodeQueryBody] = Field(default=None, description="Opal Query defining the user set when this rule uses one. For hybrids, both `ruleClauses` and `query` are set (AND). Omitted for tag-only rules and when the REST dialect cannot express the stored filter. Same NODE filter body as `POST /queries/run`. ")
+    uses_opal_query: Optional[StrictBool] = Field(default=None, description="True when the access rule stores an Opal Query (including hybrids). `query` is set when the REST dialect can express that filter; it is omitted for filters the API cannot express (e.g. risk, identity detection, agent fields). Rely on this flag, not only on whether `query` is present. ")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["access_rule_id", "name", "description", "admin_owner_id", "status", "ruleClauses"]
+    __properties: ClassVar[List[str]] = ["access_rule_id", "name", "description", "admin_owner_id", "status", "ruleClauses", "query", "uses_opal_query"]
 
     @field_validator('status')
     def status_validate_enum(cls, value):
@@ -89,6 +92,9 @@ class AccessRule(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of rule_clauses
         if self.rule_clauses:
             _dict['ruleClauses'] = self.rule_clauses.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of query
+        if self.query:
+            _dict['query'] = self.query.to_dict()
         # puts key-value pairs in additional_properties in the top level
         if self.additional_properties is not None:
             for _key, _value in self.additional_properties.items():
@@ -111,7 +117,9 @@ class AccessRule(BaseModel):
             "description": obj.get("description"),
             "admin_owner_id": obj.get("admin_owner_id"),
             "status": obj.get("status"),
-            "ruleClauses": RuleClauses.from_dict(obj["ruleClauses"]) if obj.get("ruleClauses") is not None else None
+            "ruleClauses": RuleClauses.from_dict(obj["ruleClauses"]) if obj.get("ruleClauses") is not None else None,
+            "query": OpalNodeQueryBody.from_dict(obj["query"]) if obj.get("query") is not None else None,
+            "uses_opal_query": obj.get("uses_opal_query")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

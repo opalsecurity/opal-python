@@ -7,6 +7,8 @@ Remote info for GCP GKE cluster.
 Name | Type | Description | Notes
 ------------ | ------------- | ------------- | -------------
 **cluster_name** | **str** | The name of the GKE cluster. | 
+**project_id** | **str** | The id of the project the cluster is in. | 
+**location** | **str** | The region or zone of the cluster. | 
 
 ## Example
 

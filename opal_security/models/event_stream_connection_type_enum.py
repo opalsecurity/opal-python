@@ -28,6 +28,8 @@ class EventStreamConnectionTypeEnum(str, Enum):
     allowed enum values
     """
     WEBHOOK = 'WEBHOOK'
+    AWS_S3 = 'AWS_S3'
+    AWS_SQS = 'AWS_SQS'
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

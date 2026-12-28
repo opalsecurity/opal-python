@@ -10,6 +10,8 @@ Name | Type | Description | Notes
 **connection_type** | [**EventStreamConnectionTypeEnum**](EventStreamConnectionTypeEnum.md) |  | 
 **webhook_url** | **str** | The webhook URL. Required when connection_type is WEBHOOK. | [optional] 
 **credentials** | [**WebhookCredentials**](WebhookCredentials.md) |  | [optional] 
+**s3** | [**S3Destination**](S3Destination.md) |  | [optional] 
+**sqs** | [**SQSDestination**](SQSDestination.md) |  | [optional] 
 
 ## Example
 

@@ -31,8 +31,9 @@ class RequestReviewer(BaseModel):
     id: UUID = Field(description="The unique identifier of the reviewer")
     full_name: Optional[StrictStr] = Field(default=None, description="The user's full name.")
     status: StrictStr = Field(description="The status of this reviewer's review")
+    decided_via_user_id: Optional[UUID] = Field(default=None, description="The service user that sent this reviewer's decision through an integration, using `acting_user_id`. Unset when the reviewer decided directly.")
     additional_properties: Dict[str, Any] = {}
-    __properties: ClassVar[List[str]] = ["id", "full_name", "status"]
+    __properties: ClassVar[List[str]] = ["id", "full_name", "status", "decided_via_user_id"]
 
     @field_validator('status')
     def status_validate_enum(cls, value):
@@ -101,7 +102,8 @@ class RequestReviewer(BaseModel):
         _obj = cls.model_validate({
             "id": obj.get("id"),
             "full_name": obj.get("full_name"),
-            "status": obj.get("status")
+            "status": obj.get("status"),
+            "decided_via_user_id": obj.get("decided_via_user_id")
         })
         # store additional fields in additional_properties
         for _key in obj.keys():

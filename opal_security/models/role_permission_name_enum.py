@@ -46,6 +46,8 @@ class RolePermissionNameEnum(str, Enum):
     STOP = 'STOP'
     REQUEST_ON_BEHALF = 'REQUEST_ON_BEHALF'
     RESET_MFA = 'RESET_MFA'
+    CHECK_VISIBILITY = 'CHECK_VISIBILITY'
+    CHECK_REQUESTABILITY = 'CHECK_REQUESTABILITY'
 
     @classmethod
     def from_json(cls, json_str: str) -> Self:

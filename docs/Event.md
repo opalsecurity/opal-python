@@ -15,6 +15,9 @@ Name | Type | Description | Notes
 **actor_ip_address** | **str** | The IP address of the event actor. | [optional] 
 **api_token_name** | **str** | The name of the API token used to create the event. | [optional] 
 **api_token_preview** | **str** | The preview of the API token used to create the event. | [optional] 
+**acting_user_id** | **UUID** | Set when the actor, a service user, passed &#x60;acting_user_id&#x60; to say it acted for this person in an integration. Opal records this as the service user&#39;s claim and does not verify it; &#x60;actor_user_id&#x60; is always the identity that authenticated. | [optional] 
+**acting_user_name** | **str** | The name of the acting user. | [optional] 
+**acting_user_email** | **str** | The email of the acting user. | [optional] 
 **sub_events** | [**List[SubEvent]**](SubEvent.md) |  | [optional] 
 
 ## Example
